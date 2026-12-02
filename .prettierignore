@@ -1,0 +1,7 @@
+node_modules
+.expo
+.next
+dist
+coverage
+supabase/migrations
+package-lock.json

@@ -1,0 +1,14 @@
+---
+description: Project rules for Pip — always applied
+alwaysApply: true
+---
+
+Follow `AGENTS.md` at the repository root. It is the single source of truth for agent behaviour.
+
+## Documentation First (routing)
+
+- Before making code changes, route through `docs/INDEX.md`.
+- Open only documentation whose **Read when** criteria match the current task.
+- Treat documents listed under **Rules and contracts** as binding constraints.
+- Do not read unmatched documentation end-to-end merely for background.
+- For borderline matches, read only the document's YAML frontmatter to decide.
