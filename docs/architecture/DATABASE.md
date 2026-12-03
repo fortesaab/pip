@@ -45,13 +45,25 @@ describes the rules the schema must keep.
    decimals (`round2`) and format with `Intl.NumberFormat`. Never use floats for comparisons without rounding.
 9. **Policies** use `(select public.uid())` (wrapped in `select`) so Postgres evaluates it once per query.
 
+## Server functions (service role only)
+
+| Function | Purpose |
+| --- | --- |
+| `award(user, source, xp, coins, ref)` | Ledger + score update; the only way scores change |
+| `close_day(user, day, decisions)` | Atomic, idempotent day close: claims the review (`closed_at is null`), moves the leftover, awards XP/coins, updates streak. Returns `{error}` (`already_closed`, `no_review`) or `{streak, xp, coins, moved, level}` |
+| `local_today(user)` | The user's local date from `profiles.timezone` |
+
+Reward caps: 20 rewarded logs and 3 rewarded manual goal contributions per rolling 24 h.
+
 ## Migrations
 
 - Use the Supabase CLI: `npx supabase migration new <snake_case_name>` → edit the generated timestamped file.
 - One logical change per migration. Never edit a migration that has been applied to a shared/remote database —
   add a new one.
 - Every new table: enable RLS, add policies and grants **in the same migration**.
-- Seed data (category library) lives in `supabase/seed.sql`.
+- **Reference data needed in production (the category library) lives in a migration**
+  (`20261203000100_category_library.sql`, idempotent upsert). `supabase/seed.sql` runs only on local resets and is for
+  dev test data.
 - After a schema change, regenerate types: `npx supabase gen types typescript --linked > packages/shared/src/database.types.ts`.
 
 ## Verification

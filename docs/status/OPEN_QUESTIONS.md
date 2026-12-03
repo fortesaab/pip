@@ -1,5 +1,5 @@
 ---
-summary: "Open decisions and known inconsistencies/risks found in the build guide (rules location, non-atomic day close, UTC day default, persona naming, contribution XP abuse, Next.js middleware name) with recommended resolutions awaiting approval."
+summary: "Decision log for inconsistencies and risks found in the build guide (rules location, atomic day close, UTC day default, persona naming, XP caps, proxy.ts, rate limit, bundle id): what was decided and what is still open."
 type: status
 scope: repo-wide
 has_rules: false
@@ -12,12 +12,12 @@ keywords: [open questions, decisions, risks, inconsistencies, idempotency, trans
 Each item: what the guide says → the risk → recommended resolution. Status changes to **DECIDED** with the decision once
 the developer approves; then the relevant `rules` doc is updated.
 
-## Q1 · Where do rule cards live? — RECOMMENDED
+## Q1 · Where do rule cards live? — DECIDED: `packages/shared`
 
 Guide shows `apps/api/lib/rules.ts` "shared with the app", but the layout puts tip rules in `packages/shared`.
 **Recommendation:** `ruleCards()` + habit table live in `packages/shared` only; API and app both import it.
 
-## Q2 · Closing the day is not atomic — RECOMMENDED (guardrail 19)
+## Q2 · Closing the day is not atomic — DECIDED: `close_day()` Postgres function (guardrail 19)
 
 `POST /api/review/close` does 4–5 separate writes and only sets `closed_at` at the end. Two quick requests can both pass
 the `closed_at` check → double XP, double contribution.
@@ -25,11 +25,11 @@ the `closed_at` check → double XP, double contribution.
 `rpc`, which first does `update daily_reviews set closed_at = now() where … and closed_at is null returning *` (the
 row lock makes it idempotent) and then awards, updates streak and inserts the contribution in the same transaction.
 
-## Q3 · `goal_contributions.day` defaults to `current_date` (UTC) — RECOMMENDED
+## Q3 · `goal_contributions.day` defaults to `current_date` (UTC) — DECIDED: no default
 
 Conflicts with the local-day rule. **Recommendation:** remove the default; app/API always send `day`.
 
-## Q4 · Manual contributions can farm XP — TO DISCUSS
+## Q4 · Manual contributions can farm XP — DECIDED (default, revisit if needed): max 3 rewarded per rolling 24 h
 
 Users may insert unlimited manual contributions (+5 XP each), and there's no real money behind them.
 **Recommendation:** cap rewarded manual contributions per local day (e.g. 3), like the 20-logs cap.
@@ -38,12 +38,12 @@ Users may insert unlimited manual contributions (+5 XP each), and there's no rea
 
 Trigger counts `created_at > now() - 24h`, not the user's local day. Acceptable for v1; note it.
 
-## Q6 · Persona naming — RECOMMENDED
+## Q6 · Persona naming — DECIDED: DB values kept, mapping in `packages/shared`
 
 DB enum: `worker | student | family | freelance`; UI: Construction / Student / Family / Freelancer.
 **Recommendation:** keep DB values; single mapping (labels, titles, accents, presets) in `packages/shared`.
 
-## Q7 · `proxy.ts` vs `middleware.ts`
+## Q7 · `proxy.ts` vs `middleware.ts` — DECIDED: Next.js 16.5 installed → `proxy.ts`
 
 Next.js 16+ uses `proxy.ts`; 15 uses `middleware.ts`. **Decide when `apps/api` is created** based on the installed version.
 
@@ -51,3 +51,14 @@ Next.js 16+ uses `proxy.ts`; 15 uses `middleware.ts`. **Decide when `apps/api` i
 
 Guide is dated Nov 2026. Check current docs for `@clerk/expo`, Expo SDK and Reanimated before copying recipes
 (guide §12 says so too).
+
+## Q9 · Rate limit for `GET /api/review`
+
+Guide asks for 5 calls/user/day. Serverless memory can't hold counters reliably. The `(user, day)` cache already limits
+AI calls to one per user per day. **Decision for v1:** rely on the cache; add a DB- or Upstash-based limiter if abuse
+appears.
+
+## Q10 · Bundle identifier
+
+`app.json` uses `com.fortesa.pip` for iOS and Android. It can't be changed after the first store release —
+**confirm before M4**.
