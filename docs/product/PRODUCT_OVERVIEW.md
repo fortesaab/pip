@@ -47,7 +47,7 @@ Tonight with Pip deck + Day complete · Week · Goal · XP, coins, levels, strea
 | --- | --- | --- | --- |
 | `/(auth)/sign-in` | Sign in | Stack | guide §4.1 |
 | `/(onboarding)/who` · `/budget` · `/goal` | Onboarding 1–3 | Stack | §4.2 |
-| `/(tabs)/today` | Today | Custom tab bar | §4.3 |
+| `/(tabs)` (index) | Today | Custom tab bar | §4.3 |
 | `/(tabs)/week` | Week | Custom tab bar | §4.9 |
 | `/(tabs)/goal` | Goal | Custom tab bar | §4.10 |
 | `/add` | Add expense | Bottom sheet / modal | §4.4 |

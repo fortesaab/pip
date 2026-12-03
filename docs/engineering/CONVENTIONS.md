@@ -50,7 +50,8 @@ each app instead of deep relative paths (`../../..`).
 
 ## Text and i18n
 
-All user-facing strings go through i18n (`locales/en.json`, `locales/sq.json`). Albanian copy must be reviewed by a
+All user-facing strings go through i18n: `useT()` from `src/lib/i18n.tsx` with flat keys in `src/locales/en.json` and
+`src/locales/sq.json` (same keys in both; `{name}` placeholders). No i18n library — add one only if plurals/ICU are needed. Albanian copy must be reviewed by a
 native speaker before launch. Money formatted with `Intl.NumberFormat` via the shared `money()` helper.
 
 ## Environment variables

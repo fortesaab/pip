@@ -1,0 +1,18 @@
+{
+  "common.continue": "Continue",
+  "common.back": "Back",
+  "common.retry": "Try again",
+  "common.error": "Something went wrong.",
+  "config.title": "Setup needed",
+  "config.body": "Add these values to apps/mobile/.env and restart Expo:",
+  "signin.tagline": "Tap what you spend.\nGrow your goal every day.",
+  "signin.apple": "Continue with Apple",
+  "signin.google": "Continue with Google",
+  "signin.terms": "By continuing you agree to the Terms and Privacy Policy.",
+  "signin.failed": "Sign-in didn't finish. Please try again.",
+  "tabs.today": "Today",
+  "tabs.week": "Week",
+  "tabs.goal": "Goal",
+  "today.left": "LEFT TODAY",
+  "settings.signOut": "Sign out"
+}

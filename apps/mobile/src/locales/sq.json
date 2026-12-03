@@ -1,0 +1,18 @@
+{
+  "common.continue": "Vazhdo",
+  "common.back": "Kthehu",
+  "common.retry": "Provo përsëri",
+  "common.error": "Diçka shkoi keq.",
+  "config.title": "Mungon konfigurimi",
+  "config.body": "Shto këto vlera te apps/mobile/.env dhe rinise Expo-n:",
+  "signin.tagline": "Prek atë që shpenzon.\nRrite qëllimin tënd çdo ditë.",
+  "signin.apple": "Vazhdo me Apple",
+  "signin.google": "Vazhdo me Google",
+  "signin.terms": "Duke vazhduar, pranon Kushtet dhe Politikën e Privatësisë.",
+  "signin.failed": "Hyrja nuk përfundoi. Provo përsëri.",
+  "tabs.today": "Sot",
+  "tabs.week": "Java",
+  "tabs.goal": "Qëllimi",
+  "today.left": "MBETUR SOT",
+  "settings.signOut": "Dil"
+}

@@ -40,15 +40,15 @@ pip/
 │  ├─ mobile/                  # Expo app (Expo Router, `src/` layout from the Expo template)
 │  │  ├─ src/
 │  │  │  ├─ app/               # routes only — thin screens
-│  │  │  │  ├─ _layout.tsx     # fonts, GestureHandlerRootView, SafeAreaProvider (+ Clerk, QueryClient, Toast later)
+│  │  │  │  ├─ _layout.tsx     # fonts, Clerk, QueryClient, i18n; Stack.Protected decides auth → onboarding → app
 │  │  │  │  ├─ (auth)/sign-in.tsx
 │  │  │  │  ├─ (onboarding)/who.tsx · budget.tsx · goal.tsx
-│  │  │  │  ├─ (tabs)/_layout.tsx · today.tsx · week.tsx · goal.tsx
+│  │  │  │  ├─ (tabs)/_layout.tsx · index.tsx (Today) · week.tsx · goal.tsx
 │  │  │  │  └─ add.tsx · categories.tsx · tonight.tsx · day-complete.tsx
 │  │  │  ├─ components/        # UI building blocks (WalletCard, Tile, SwipeRow, Toast, Sheet, SwipeDeck…)
 │  │  │  ├─ icons/             # 31 illustrated category SVGs
 │  │  │  ├─ hooks/             # data hooks (useProfile, useExpenses, useCategories, useGoal…)
-│  │  │  ├─ lib/               # theme.ts, supabase.ts, api.ts, haptics.ts, queue.ts, i18n.ts
+│  │  │  ├─ lib/               # env, theme, supabase (Clerk token), api (useApi), query (keys), i18n, haptics
 │  │  │  └─ locales/           # en.json, sq.json
 │  │  ├─ assets/               # app icon, splash, fonts
 │  │  └─ app.json              # Expo config (name, scheme, bundle ids, plugins)
@@ -71,6 +71,8 @@ pip/
 Rules:
 
 - Mobile import alias `@/` → `apps/mobile/src/`; API alias `@/` → `apps/api/`.
+- Screen access is decided in one place: `src/app/_layout.tsx` with `Stack.Protected` (signed out → `(auth)`,
+  not onboarded → `(onboarding)`, onboarded → `(tabs)`). Screens never redirect on their own.
 - `src/app/` route files stay thin: compose components and hooks; no data-access code inline.
 - Data access in the mobile app lives in `src/hooks/` (TanStack Query) using clients from `lib/`.
 - `ruleCards()` lives in **`packages/shared`** (not `apps/api/lib/rules.ts`) because the app needs it offline. See
