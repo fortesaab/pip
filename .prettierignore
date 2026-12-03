@@ -5,3 +5,8 @@ dist
 coverage
 supabase/migrations
 package-lock.json
+.husky
+*.sql
+apps/mobile/ios
+apps/mobile/android
+docs/source

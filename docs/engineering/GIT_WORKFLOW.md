@@ -30,11 +30,20 @@ Examples: `feat(mobile): add swipe-to-delete row` · `fix(api): return 409 when 
 
 ## Quality gates (Husky)
 
-Set up in milestone M0 (see `docs/plan/BUILD_PLAN.md`):
+Installed by `npm install` (the root `prepare` script runs `husky`):
 
-- `pre-commit` → `lint-staged` (Prettier + ESLint on staged files).
-- `commit-msg` → `commitlint` (Conventional Commits).
-- Never bypass with `--no-verify` unless the developer explicitly asks.
+| Hook | Runs | Why |
+| --- | --- | --- |
+| `pre-commit` | `lint-staged` → Prettier on staged files | Consistent formatting, fast |
+| `commit-msg` | `commitlint` (`commitlint.config.mjs`, scopes above) | Conventional Commits |
+| `pre-push` | `npm run typecheck` (all workspaces) | Type errors never reach GitHub |
+
+Never bypass with `--no-verify` unless the developer explicitly asks. Format everything with `npm run format`.
+
+## Authorship
+
+Commits show only the developer as author (`Fortesa`). AI assistants must not add `Co-Authored-By` or other attribution
+lines.
 
 ## Never commit
 
