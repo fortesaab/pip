@@ -17,15 +17,17 @@ client from `lib/server.ts`.
 
 | Endpoint | Request | Response |
 | --- | --- | --- |
-| `POST /api/onboarding` | `{ persona, daily_budget, budget_source, currency, language, timezone, goal: { label, icon, target }, categories: string[] }` | `{ ok: true, xp: 50, coins: 10 }` — idempotent: does nothing if already onboarded |
+| `POST /api/onboarding` | `{ persona, daily_budget, budget_source, currency, language, timezone, goal: { label, icon, target }, categories: [{ id, amount }] }` | `{ ok: true, xp: 50, coins: 10 }` — idempotent: does nothing if already onboarded |
 | `GET /api/review?day=YYYY-MM-DD` | — | `{ day, source: "ai"\|"rules", closed, totals: { daily, spent, left }, cards: [{ id, slot, tag, icon, title, body, impact, amount? }] ×3 }` |
 | `POST /api/review/close` | `{ day, decisions: [{ id, decision: "do"\|"skip" }] (max 3) }` | `{ streak, xp, coins, moved, level }` · `409` if already closed |
 | `DELETE /api/account` | — | `204` — deletes Clerk user and profile row (cascade) |
 
 ## Binding rules
 
-- **Every body and query is validated with zod**, schemas defined next to the handler (or in `packages/shared` when the
-  app needs the same type).
+- **Every body and query is validated with zod**; shared request schemas live in `packages/shared/src/review.ts`
+  (`OnboardingBody`, `CloseBody`) so the app and the API use the same contract.
+- Handlers are wrapped in `route()` from `apps/api/lib/http.ts`, which maps `HttpError`, `ZodError` and unknown errors
+  to the error format below. `GET /api/health` is public (excluded from the Clerk proxy).
 - **Errors** are JSON `{ error: "<snake_case_code>" }` with: `401 unauthorized` · `404 not_found`/`no_review` ·
   `409 already_closed` · `422 invalid`/`bad_day` · `429 rate_limited` · `500 internal` (never leak stack traces).
 - **The server recomputes everything it rewards.** Never trust client-sent amounts, XP or streak values.

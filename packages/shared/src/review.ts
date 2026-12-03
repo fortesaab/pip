@@ -48,7 +48,11 @@ export const OnboardingBody = z.object({
     icon: z.string().min(1).max(32),
     target: z.number().positive().max(10_000_000),
   }),
-  categories: z.array(z.string().min(1).max(32)).min(1).max(30),
+  /** Library categories to switch on, with the usual amount from the persona preset. */
+  categories: z
+    .array(z.object({ id: z.string().min(1).max(32), amount: z.number().positive().max(100000) }))
+    .min(1)
+    .max(30),
 })
 export type OnboardingBody = z.infer<typeof OnboardingBody>
 
