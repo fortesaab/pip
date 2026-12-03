@@ -12,7 +12,7 @@ keywords: [design system, tokens, theme, colors, linen, primary green, accents, 
 Warm, calm and grown-up: linen background, white cards with fine borders, **one green action color**, pastel
 categories with illustrated icons. No mascots, no thick outlines, no pure black buttons (Apple sign-in excepted).
 
-**All values come from `apps/mobile/lib/theme.ts`** (generated from / mirroring `tokens.json`). Never hard-code a hex,
+**All values come from `apps/mobile/src/lib/theme.ts`** (generated from / mirroring `tokens.json`). Never hard-code a hex,
 size or duration in a component.
 
 ## Colors

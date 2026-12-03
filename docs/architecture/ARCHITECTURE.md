@@ -37,19 +37,24 @@ Expo app ──(Clerk session token)──▶ Supabase (Postgres + RLS + trigger
 ```
 pip/
 ├─ apps/
-│  ├─ mobile/                  # Expo app (Expo Router)
-│  │  ├─ app/                  # routes only — thin screens
-│  │  │  ├─ _layout.tsx        # ClerkProvider, fonts, QueryClient, GestureHandlerRootView, ToastProvider
-│  │  │  ├─ (auth)/sign-in.tsx
-│  │  │  ├─ (onboarding)/who.tsx · budget.tsx · goal.tsx
-│  │  │  ├─ (tabs)/_layout.tsx · today.tsx · week.tsx · goal.tsx
-│  │  │  └─ add.tsx · categories.tsx · tonight.tsx · day-complete.tsx
-│  │  ├─ components/           # UI building blocks (WalletCard, Tile, SwipeRow, Toast, Sheet, SwipeDeck…)
-│  │  ├─ icons/                # 31 illustrated category SVGs
-│  │  ├─ hooks/                # data hooks (useProfile, useExpenses, useCategories, useGoal…)
-│  │  ├─ lib/                  # supabase.ts, api.ts, theme.ts, haptics.ts, queue.ts, i18n.ts
-│  │  └─ locales/              # en.json, sq.json
+│  ├─ mobile/                  # Expo app (Expo Router, `src/` layout from the Expo template)
+│  │  ├─ src/
+│  │  │  ├─ app/               # routes only — thin screens
+│  │  │  │  ├─ _layout.tsx     # fonts, GestureHandlerRootView, SafeAreaProvider (+ Clerk, QueryClient, Toast later)
+│  │  │  │  ├─ (auth)/sign-in.tsx
+│  │  │  │  ├─ (onboarding)/who.tsx · budget.tsx · goal.tsx
+│  │  │  │  ├─ (tabs)/_layout.tsx · today.tsx · week.tsx · goal.tsx
+│  │  │  │  └─ add.tsx · categories.tsx · tonight.tsx · day-complete.tsx
+│  │  │  ├─ components/        # UI building blocks (WalletCard, Tile, SwipeRow, Toast, Sheet, SwipeDeck…)
+│  │  │  ├─ icons/             # 31 illustrated category SVGs
+│  │  │  ├─ hooks/             # data hooks (useProfile, useExpenses, useCategories, useGoal…)
+│  │  │  ├─ lib/               # theme.ts, supabase.ts, api.ts, haptics.ts, queue.ts, i18n.ts
+│  │  │  └─ locales/           # en.json, sq.json
+│  │  ├─ assets/               # app icon, splash, fonts
+│  │  └─ app.json              # Expo config (name, scheme, bundle ids, plugins)
 │  └─ api/                     # Next.js App Router, route handlers only (no pages/UI)
+│     ├─ app/layout.tsx          # minimal, no UI
+│     ├─ app/api/health/route.ts
 │     ├─ app/api/onboarding/route.ts
 │     ├─ app/api/review/route.ts · review/close/route.ts
 │     ├─ app/api/account/route.ts
@@ -65,8 +70,9 @@ pip/
 
 Rules:
 
-- `app/` route files stay thin: compose components and hooks; no data-access code inline.
-- Data access in the mobile app lives in `hooks/` (TanStack Query) using clients from `lib/`.
+- Mobile import alias `@/` → `apps/mobile/src/`; API alias `@/` → `apps/api/`.
+- `src/app/` route files stay thin: compose components and hooks; no data-access code inline.
+- Data access in the mobile app lives in `src/hooks/` (TanStack Query) using clients from `lib/`.
 - `ruleCards()` lives in **`packages/shared`** (not `apps/api/lib/rules.ts`) because the app needs it offline. See
   `docs/status/OPEN_QUESTIONS.md` Q1.
 - A new top-level folder, app or package requires approval (AGENTS.md → Change approval).

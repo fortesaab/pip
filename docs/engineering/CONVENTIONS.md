@@ -31,11 +31,11 @@ keywords: [conventions, typescript, strict, naming, PascalCase, camelCase, kebab
 Use the product's domain words consistently: *expense, category, tile, goal, contribution, review, card, slot, streak,
 day*. Do not introduce synonyms (e.g. "transaction", "budget item").
 
-## Folders (mobile)
+## Folders (mobile, all under `apps/mobile/src/`)
 
 `app/` routes (thin) · `components/` presentational + interactive UI · `hooks/` data and behaviour · `lib/` clients and
 pure helpers · `icons/` SVGs · `locales/` strings. One component per file. Co-locate a component's styles in the same file
-(`StyleSheet.create`) using tokens from `lib/theme.ts`.
+(`StyleSheet.create`) using tokens from `src/lib/theme.ts`.
 
 ## Imports
 
@@ -63,6 +63,9 @@ native speaker before launch. Money formatted with `Intl.NumberFormat` via the s
 - Prefer platform/framework capability before adding a package; a new dependency requires approval (AGENTS.md).
 - Mobile native packages: `npx expo install <pkg>` so versions match the Expo SDK.
 - Install from the repo root with workspaces: `npm i <pkg> -w apps/api`.
+- **One React version in the whole repo.** The Expo SDK decides it; `apps/api` uses the same exact version and the root
+  `package.json` pins it with `overrides`. When upgrading the Expo SDK, update `react`/`react-dom` in both apps and in
+  `overrides` together, then run `npx expo-doctor` in `apps/mobile`.
 
 ## Formatting and linting
 
