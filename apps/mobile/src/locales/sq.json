@@ -52,5 +52,20 @@
   "goal.preset.family-holiday": "Pushime familjare",
   "goal.preset.gear-upgrade": "Pajisje të reja",
   "goal.preset.tax-pot": "Para për tatime",
-  "goal.preset.quiet-month-fund": "Fond për muaj të qetë"
+  "goal.preset.quiet-month-fund": "Fond për muaj të qetë",
+  "toast.undo": "Zhbëj",
+  "toast.logged": "{label} u shtua",
+  "toast.deleted": "{label} u fshi",
+  "toast.saveFailed": "Nuk u ruajt. Kontrollo internetin.",
+  "today.over": "MBI BUXHET",
+  "today.spent": "SHPENZUAR",
+  "today.of": "nga {budget}",
+  "today.a11yLeft": "Të kanë mbetur {left} sot. Ke shpenzuar {spent}.",
+  "today.a11yOver": "Je {over} mbi buxhet sot. Ke shpenzuar {spent}.",
+  "today.log": "Shto {label}, {amount}",
+  "today.delete": "Fshi {label}, {amount}",
+  "today.timeline": "Shpenzimet e sotme",
+  "today.empty": "Ende asgjë. Prek një pllakë kur shpenzon.",
+  "today.streak": "{n} ditë rresht",
+  "today.levelA11y": "Niveli {level}, {title}, {xp} XP"
 }

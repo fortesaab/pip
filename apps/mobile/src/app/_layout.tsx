@@ -17,6 +17,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 
 import { ConfigMissing } from '@/components/ConfigMissing'
 import { ErrorState } from '@/components/ErrorState'
+import { ToastProvider } from '@/components/Toast'
 import { useProfile } from '@/hooks/useProfile'
 import { env, missingEnv } from '@/lib/env'
 import { deviceLanguage, I18nProvider } from '@/lib/i18n'
@@ -76,17 +77,19 @@ function AppNavigator() {
   return (
     <HideSplash>
       <I18nProvider lang={profile.data?.language ?? deviceLanguage()}>
-        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.linen } }}>
-          <Stack.Protected guard={!isSignedIn}>
-            <Stack.Screen name="(auth)" />
-          </Stack.Protected>
-          <Stack.Protected guard={!!isSignedIn && !onboarded}>
-            <Stack.Screen name="(onboarding)" />
-          </Stack.Protected>
-          <Stack.Protected guard={!!isSignedIn && onboarded}>
-            <Stack.Screen name="(tabs)" />
-          </Stack.Protected>
-        </Stack>
+        <ToastProvider>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.linen } }}>
+            <Stack.Protected guard={!isSignedIn}>
+              <Stack.Screen name="(auth)" />
+            </Stack.Protected>
+            <Stack.Protected guard={!!isSignedIn && !onboarded}>
+              <Stack.Screen name="(onboarding)" />
+            </Stack.Protected>
+            <Stack.Protected guard={!!isSignedIn && onboarded}>
+              <Stack.Screen name="(tabs)" />
+            </Stack.Protected>
+          </Stack>
+        </ToastProvider>
       </I18nProvider>
     </HideSplash>
   )

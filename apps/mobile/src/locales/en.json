@@ -52,5 +52,20 @@
   "goal.preset.family-holiday": "Family holiday",
   "goal.preset.gear-upgrade": "Gear upgrade",
   "goal.preset.tax-pot": "Tax pot",
-  "goal.preset.quiet-month-fund": "Quiet-month fund"
+  "goal.preset.quiet-month-fund": "Quiet-month fund",
+  "toast.undo": "Undo",
+  "toast.logged": "{label} logged",
+  "toast.deleted": "{label} deleted",
+  "toast.saveFailed": "Couldn't save. Check your connection.",
+  "today.over": "OVER TODAY",
+  "today.spent": "SPENT",
+  "today.of": "of {budget}",
+  "today.a11yLeft": "{left} left today. Spent {spent}.",
+  "today.a11yOver": "{over} over budget today. Spent {spent}.",
+  "today.log": "Log {label}, {amount}",
+  "today.delete": "Delete {label}, {amount}",
+  "today.timeline": "Today's spending",
+  "today.empty": "Nothing logged yet. Tap a tile when you spend.",
+  "today.streak": "{n}-day streak",
+  "today.levelA11y": "Level {level}, {title}, {xp} XP"
 }
