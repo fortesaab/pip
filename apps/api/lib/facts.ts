@@ -2,69 +2,37 @@ import 'server-only'
 
 import { round2, summarizeDay, type Facts } from '@pip/shared'
 
-import { admin } from './server'
-
-interface ExpenseRow {
-  amount: number | string
-  user_categories: { label: string; icon: string; library_id: string | null } | null
-}
+import { loadFactsInputs } from './db'
+import { fail } from './http'
 
 /** All numbers the nightly cards use, computed in code (docs/product/AI_TONIGHT.md). */
 export async function buildFacts(userId: string, day: string): Promise<Facts> {
-  const db = admin()
-  const [profile, expenses, goal] = await Promise.all([
-    db.from('profiles').select('*').eq('id', userId).single(),
-    db
-      .from('expenses')
-      .select('amount, user_categories(label, icon, library_id)')
-      .eq('user_id', userId)
-      .eq('day', day)
-      .is('deleted_at', null),
-    db.from('goals').select('*').eq('user_id', userId).eq('status', 'active').maybeSingle(),
-  ])
-  if (profile.error) throw profile.error
-  if (expenses.error) throw expenses.error
-  if (goal.error) throw goal.error
+  const { profile, expenses, goal } = await loadFactsInputs(userId, day)
+  if (!profile) throw fail(404, 'not_found')
 
-  const p = profile.data
-  const daily = Number(p.daily_budget)
-  const rows = (expenses.data ?? []) as unknown as ExpenseRow[]
-  const summary = summarizeDay(
-    rows.map((e) => ({
-      amount: Number(e.amount),
-      key: e.user_categories?.library_id ?? e.user_categories?.label ?? 'other',
-      label: e.user_categories?.label ?? 'Other',
-      icon: e.user_categories?.icon ?? 'tag',
-    })),
-    daily,
-  )
+  const summary = summarizeDay(expenses, profile.daily_budget)
 
   // TODO(M3): use the 14-day average of leftovers moved to the goal; fallback is 25 % of the daily budget.
-  const perDay = Math.max(1, Math.round(daily * 0.25))
-  const g = goal.data
-  const etaMonths = g
-    ? Math.max(1, Math.ceil((Number(g.target) - Number(g.saved)) / (perDay * 30)))
-    : null
+  const perDay = Math.max(1, Math.round(profile.daily_budget * 0.25))
 
   return {
-    persona: p.persona,
-    currency: p.currency,
-    language: p.language,
-    daily_budget: daily,
-    budget_source: p.budget_source,
+    persona: profile.persona,
+    currency: profile.currency,
+    language: profile.language,
+    daily_budget: profile.daily_budget,
+    budget_source: profile.budget_source,
     spent: summary.spent,
     left: summary.left,
     top: summary.top,
-    streak: p.streak,
-    goal:
-      g && etaMonths !== null
-        ? {
-            label: g.label,
-            icon: g.icon,
-            target: round2(Number(g.target)),
-            saved: round2(Number(g.saved)),
-            eta_months: etaMonths,
-          }
-        : null,
+    streak: profile.streak,
+    goal: goal
+      ? {
+          label: goal.label,
+          icon: goal.icon,
+          target: round2(goal.target),
+          saved: round2(goal.saved),
+          eta_months: Math.max(1, Math.ceil((goal.target - goal.saved) / (perDay * 30))),
+        }
+      : null,
   }
 }
