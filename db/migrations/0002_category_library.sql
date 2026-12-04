@@ -1,6 +1,6 @@
 -- Reference data: the 26 ready-made categories (guide Appendix A.2).
--- In a migration (not seed.sql) because production needs it; seed.sql only runs on local resets.
-insert into public.category_library (id, label, icon, default_amount, keywords, sort) values
+-- Idempotent: safe to run again when the list changes.
+insert into category_library (id, label, icon, default_amount, keywords, sort) values
   ('lunch','Lunch','lunch',8,'meal dreke dreka',1),
   ('fuel','Fuel','fuel',20,'gas petrol benzin nafte diesel',2),
   ('coffee','Coffee','coffee',2,'kafe espresso cafe',3),

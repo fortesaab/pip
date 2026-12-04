@@ -1,2 +1,0 @@
--- Local development seed (runs on `supabase db reset` only — never in production).
--- Reference data lives in migrations. Add local test data here if needed.
