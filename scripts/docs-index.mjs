@@ -24,13 +24,22 @@ function parse(file) {
   const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n')
   const m = text.match(/^---\n([\s\S]*?)\n---\n/)
   if (!m) return { error: 'missing frontmatter' }
+  // Flat YAML: `key: value`, where a value may continue on indented lines (e.g. a flow list
+  // `[a, b]` that Prettier wraps across lines). Quotes ('' or "") around scalars are removed.
   const fm = {}
+  let key = null
   for (const line of m[1].split('\n')) {
-    const i = line.indexOf(':')
-    if (i < 1) continue
-    let v = line.slice(i + 1).trim()
-    if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1)
-    fm[line.slice(0, i).trim()] = v
+    const kv = line.match(/^([a-z_]+):\s*(.*)$/)
+    if (kv) {
+      key = kv[1]
+      fm[key] = kv[2]
+    } else if (key && line.trim()) {
+      fm[key] += ` ${line.trim()}`
+    }
+  }
+  for (const k of Object.keys(fm)) {
+    const v = fm[k].trim()
+    fm[k] = /^(['"]).*\1$/.test(v) ? v.slice(1, -1) : v
   }
   const missing = REQUIRED.filter((k) => !fm[k])
   if (missing.length) return { error: `missing fields: ${missing.join(', ')}` }
@@ -40,7 +49,9 @@ function parse(file) {
   return { fm }
 }
 
-const files = walk(DOCS).filter((f) => f !== INDEX).sort()
+const files = walk(DOCS)
+  .filter((f) => f !== INDEX)
+  .sort()
 const docs = []
 const errors = []
 for (const f of files) {
@@ -99,7 +110,9 @@ if (process.argv.includes('--check')) {
     console.error('docs/INDEX.md is out of date. Run: npm run docs:index')
     process.exit(1)
   }
-  console.log(`docs OK — ${docs.length} documents (${rules.length} rules, ${other.length} reference)`)
+  console.log(
+    `docs OK — ${docs.length} documents (${rules.length} rules, ${other.length} reference)`,
+  )
 } else {
   writeFileSync(INDEX, out)
   console.log(`docs/INDEX.md written — ${docs.length} documents`)

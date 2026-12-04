@@ -21,12 +21,26 @@ interface Props {
 
 const look: Record<Variant, { bg: string; pressed: string; text: string; border?: string }> = {
   primary: { bg: colors.primary, pressed: colors.primaryPressed, text: '#FFFFFF' },
-  secondary: { bg: colors.card, pressed: colors.beige, text: colors.ink, border: colors.lineStrong },
+  secondary: {
+    bg: colors.card,
+    pressed: colors.beige,
+    text: colors.ink,
+    border: colors.lineStrong,
+  },
   apple: { bg: '#000000', pressed: '#1F1B18', text: '#FFFFFF' },
 }
 
 /** Buttons from the design system: one green action color; disabled states explain themselves via the label. */
-export function Button({ label, onPress, variant = 'primary', disabled, loading, icon, style, accessibilityHint }: Props) {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  disabled,
+  loading,
+  icon,
+  style,
+  accessibilityHint,
+}: Props) {
   const l = look[variant]
   const inactive = disabled || loading
   return (
@@ -54,7 +68,9 @@ export function Button({ label, onPress, variant = 'primary', disabled, loading,
       ) : (
         <View style={styles.row}>
           {icon}
-          <AppText style={[styles.label, { color: inactive ? colors.muted : l.text }]}>{label}</AppText>
+          <AppText style={[styles.label, { color: inactive ? colors.muted : l.text }]}>
+            {label}
+          </AppText>
         </View>
       )}
     </Pressable>

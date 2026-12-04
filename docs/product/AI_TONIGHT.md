@@ -4,7 +4,28 @@ type: rules
 scope: repo-wide
 has_rules: true
 read_when: "Changing apps/api/lib/ai.ts, lib/facts.ts, packages/shared rules/ruleCards or the habit table; editing the system prompt, model, timeout, zod validation or caching of /api/review; changing card slots, copy or what 'Do it' does; building the swipe deck's data handling or offline fallback."
-keywords: [ai, tonight with pip, cards, review, facts, ruleCards, habits, prompt, anthropic, zod, fallback, slots, save, reset, habit, company, challenge, cost, rate limit]
+keywords:
+  [
+    ai,
+    tonight with pip,
+    cards,
+    review,
+    facts,
+    ruleCards,
+    habits,
+    prompt,
+    anthropic,
+    zod,
+    fallback,
+    slots,
+    save,
+    reset,
+    habit,
+    company,
+    challenge,
+    cost,
+    rate limit,
+  ]
 ---
 
 # AI: Tonight with Pip
@@ -27,13 +48,13 @@ keywords: [ai, tonight with pip, cards, review, facts, ruleCards, habits, prompt
 
 ## Card slots (in this order)
 
-| # | Slot | When | "Do it" |
-| --- | --- | --- | --- |
-| 1 | `save` | `left > 0` — "Move €7 to New truck" | Insert goal contribution of `left` (source `leftover`) |
-| 1 | `reset` | `left ≤ 0` — "Tomorrow: stay under €35" | Save as tomorrow's focus |
-| 2 | `habit` | always — from top category (habit table, guide §6.5) | Save as weekly challenge |
-| 3 | `company` | `budget_source = company` — "Snap today's receipts" | Receipt checklist (v2) |
-| 3 | `challenge` | otherwise — "Try a no-spend Sunday" | Save as challenge |
+| #   | Slot        | When                                                 | "Do it"                                                |
+| --- | ----------- | ---------------------------------------------------- | ------------------------------------------------------ |
+| 1   | `save`      | `left > 0` — "Move €7 to New truck"                  | Insert goal contribution of `left` (source `leftover`) |
+| 1   | `reset`     | `left ≤ 0` — "Tomorrow: stay under €35"              | Save as tomorrow's focus                               |
+| 2   | `habit`     | always — from top category (habit table, guide §6.5) | Save as weekly challenge                               |
+| 3   | `company`   | `budget_source = company` — "Snap today's receipts"  | Receipt checklist (v2)                                 |
+| 3   | `challenge` | otherwise — "Try a no-spend Sunday"                  | Save as challenge                                      |
 
 ## Output contract
 

@@ -78,7 +78,9 @@ function AppNavigator() {
     <HideSplash>
       <I18nProvider lang={profile.data?.language ?? deviceLanguage()}>
         <ToastProvider>
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.linen } }}>
+          <Stack
+            screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.linen } }}
+          >
             <Stack.Protected guard={!isSignedIn}>
               <Stack.Screen name="(auth)" />
             </Stack.Protected>

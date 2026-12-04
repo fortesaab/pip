@@ -6,7 +6,17 @@ import { amountText, colors, fonts, minTouch, radius } from '@/lib/theme'
 import { AppText } from './AppText'
 
 /** Small selectable pill (budget options, amount chips). */
-export function Chip({ label, selected, onPress, accessibilityLabel }: { label: string; selected: boolean; onPress: () => void; accessibilityLabel?: string }) {
+export function Chip({
+  label,
+  selected,
+  onPress,
+  accessibilityLabel,
+}: {
+  label: string
+  selected: boolean
+  onPress: () => void
+  accessibilityLabel?: string
+}) {
   return (
     <Pressable
       accessibilityRole="radio"

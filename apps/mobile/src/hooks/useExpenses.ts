@@ -146,7 +146,10 @@ export function useLogExpense() {
       }
       haptics.tap()
       mutate(expense)
-      toast({ message: t('toast.logged', { label: input.label }), onUndo: () => undo({ expense, deleted: true }) })
+      toast({
+        message: t('toast.logged', { label: input.label }),
+        onUndo: () => undo({ expense, deleted: true }),
+      })
     },
     [mutate, undo, toast, t],
   )

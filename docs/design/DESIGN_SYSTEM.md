@@ -4,7 +4,32 @@ type: rules
 scope: apps/mobile
 has_rules: true
 read_when: "Creating or styling any component or screen in apps/mobile; editing lib/theme.ts or tokens; choosing colors, fonts, sizes, radii, shadows or spacing; adding icons; writing animations with Reanimated or gestures; anything about accessibility labels, contrast, Dynamic Type, haptics or Reduce Motion."
-keywords: [design system, tokens, theme, colors, linen, primary green, accents, manrope, typography, tabular numbers, radius, spacing, shadow, motion, reanimated, easing, spring, reduce motion, accessibility, icons, svg, haptics, z-index]
+keywords:
+  [
+    design system,
+    tokens,
+    theme,
+    colors,
+    linen,
+    primary green,
+    accents,
+    manrope,
+    typography,
+    tabular numbers,
+    radius,
+    spacing,
+    shadow,
+    motion,
+    reanimated,
+    easing,
+    spring,
+    reduce motion,
+    accessibility,
+    icons,
+    svg,
+    haptics,
+    z-index,
+  ]
 ---
 
 # Design system
@@ -17,35 +42,35 @@ size or duration in a component.
 
 ## Colors
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| `linen` | `#F7F4EF` | App background, sheets |
-| `card` | `#FFFFFF` | Cards, fields, keys |
-| `line` | `#E9E2D8` | Card and chip borders |
-| `lineStrong` | `#DED6CB` | Field and secondary button borders |
-| `beige` | `#EDE7DE` | Date tags, quiet chips |
-| `ink` | `#1F1B18` | Main text, icon outlines |
-| `body` | `#4A423C` | Long text |
-| `muted` | `#6B625B` | Secondary text |
-| `primary` | `#2F7A58` | All primary buttons, Undo, links |
-| `primaryPressed` | `#25654A` | Pressed primary |
-| `danger` | `#D9473B` | Swipe delete area, deleted toast dot |
-| `dangerArmed` | `#B3261E` | Delete armed ("Release") |
-| `over` | `#FF8A3D` | Over-budget bars |
-| `overText` | `#B3390A` | "OVER" number |
-| `disabled` | `#ECE7E0` | Disabled buttons (text = muted) |
-| `error` | `#C2410C` | Field error border |
-| `gold` | `#E9B23A` | Logo coin |
-| `sprout` | `#7BC67E` | Logo leaf |
+| Token            | Hex       | Use                                  |
+| ---------------- | --------- | ------------------------------------ |
+| `linen`          | `#F7F4EF` | App background, sheets               |
+| `card`           | `#FFFFFF` | Cards, fields, keys                  |
+| `line`           | `#E9E2D8` | Card and chip borders                |
+| `lineStrong`     | `#DED6CB` | Field and secondary button borders   |
+| `beige`          | `#EDE7DE` | Date tags, quiet chips               |
+| `ink`            | `#1F1B18` | Main text, icon outlines             |
+| `body`           | `#4A423C` | Long text                            |
+| `muted`          | `#6B625B` | Secondary text                       |
+| `primary`        | `#2F7A58` | All primary buttons, Undo, links     |
+| `primaryPressed` | `#25654A` | Pressed primary                      |
+| `danger`         | `#D9473B` | Swipe delete area, deleted toast dot |
+| `dangerArmed`    | `#B3261E` | Delete armed ("Release")             |
+| `over`           | `#FF8A3D` | Over-budget bars                     |
+| `overText`       | `#B3390A` | "OVER" number                        |
+| `disabled`       | `#ECE7E0` | Disabled buttons (text = muted)      |
+| `error`          | `#C2410C` | Field error border                   |
+| `gold`           | `#E9B23A` | Logo coin                            |
+| `sprout`         | `#7BC67E` | Logo leaf                            |
 
 Profile accents (`accent` / `soft` / `line` / `inkOnSoft`):
 
-| Profile | Accent | Soft | Line | Ink on soft |
-| --- | --- | --- | --- | --- |
-| Construction | `#E9B23A` | `#F8EEDB` | `#EBD9B4` | `#6E4A00` |
-| Student | `#7FA3D6` | `#E9EEF5` | `#CCD8E8` | `#2A4E80` |
-| Family | `#D99AA4` | `#F6E9EA` | `#E8CDD1` | `#8A3446` |
-| Freelancer | `#7CBF98` | `#E7F1EB` | `#C7DECF` | `#245C40` |
+| Profile      | Accent    | Soft      | Line      | Ink on soft |
+| ------------ | --------- | --------- | --------- | ----------- |
+| Construction | `#E9B23A` | `#F8EEDB` | `#EBD9B4` | `#6E4A00`   |
+| Student      | `#7FA3D6` | `#E9EEF5` | `#CCD8E8` | `#2A4E80`   |
+| Family       | `#D99AA4` | `#F6E9EA` | `#E8CDD1` | `#8A3446`   |
+| Freelancer   | `#7CBF98` | `#E7F1EB` | `#C7DECF` | `#245C40`   |
 
 Accent colors the progress bar, active tab, level chip, + tile and celebration. **Primary buttons are always green.**
 
@@ -54,16 +79,16 @@ Accent colors the progress bar, active tab, level chip, + tile and celebration. 
 Manrope (500/600/700/800) via `@expo-google-fonts/manrope`. **Amounts always use tabular numbers**
 (`fontVariant: ['tabular-nums']`, letter-spacing −0.02em).
 
-| Style | Size / weight | Use |
-| --- | --- | --- |
-| Display | 56–64 / 800 | Wordmark, celebration number |
-| Title | 28 / 700, −0.03em | Screen titles |
-| Card title | 26 / 700 | Tip cards |
-| Amount large | 30–36 / 700 tabular | Wallet numbers, amount field |
-| Heading | 19–20 / 700 | Sections, sheet titles |
-| Body | 15–16 / 600 (500 long text) | Rows, descriptions |
-| Label | 13–14 / 700 | Tiles, chips, small buttons |
-| Caption | 11–12 / 700 uppercase +0.1em | "SPENT TODAY", "LEFT" |
+| Style        | Size / weight                | Use                          |
+| ------------ | ---------------------------- | ---------------------------- |
+| Display      | 56–64 / 800                  | Wordmark, celebration number |
+| Title        | 28 / 700, −0.03em            | Screen titles                |
+| Card title   | 26 / 700                     | Tip cards                    |
+| Amount large | 30–36 / 700 tabular          | Wallet numbers, amount field |
+| Heading      | 19–20 / 700                  | Sections, sheet titles       |
+| Body         | 15–16 / 600 (500 long text)  | Rows, descriptions           |
+| Label        | 13–14 / 700                  | Tiles, chips, small buttons  |
+| Caption      | 11–12 / 700 uppercase +0.1em | "SPENT TODAY", "LEFT"        |
 
 ## Shape, spacing, elevation
 
@@ -75,12 +100,12 @@ Layering: tab bar 5 · + 6 · sheets/dim 20–21 · celebration 30 · toast 40. 
 
 ## Components
 
-| Component | Default | Pressed | Disabled |
-| --- | --- | --- | --- |
-| Primary | `primary` bg, white 16/700, h56 r16 | `primaryPressed`, scale .97, light haptic | `disabled` bg, `muted` text, label says why |
-| Secondary | white, 1pt `lineStrong`, ink text | scale .97 | as primary disabled |
-| Apple | black (Apple guideline) | scale .97 | — |
-| Field | white, 1.5pt `lineStrong`, r14, h54, label above | focus: 1.5pt ink + 4pt ring `rgba(31,27,24,.08)` | error: `error` border + helper text |
+| Component | Default                                          | Pressed                                          | Disabled                                    |
+| --------- | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------- |
+| Primary   | `primary` bg, white 16/700, h56 r16              | `primaryPressed`, scale .97, light haptic        | `disabled` bg, `muted` text, label says why |
+| Secondary | white, 1pt `lineStrong`, ink text                | scale .97                                        | as primary disabled                         |
+| Apple     | black (Apple guideline)                          | scale .97                                        | —                                           |
+| Field     | white, 1.5pt `lineStrong`, r14, h54, label above | focus: 1.5pt ink + 4pt ring `rgba(31,27,24,.08)` | error: `error` border + helper text         |
 
 ## Icons
 

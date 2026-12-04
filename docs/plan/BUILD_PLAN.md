@@ -4,7 +4,8 @@ type: plan
 scope: repo-wide
 has_rules: false
 read_when: "Deciding what to build next; checking whether a feature belongs to the current milestone; ticking off completed work; planning a sprint or splitting work between collaborators."
-keywords: [plan, milestones, roadmap, M0, M1, M2, M3, M4, setup, habit, brain, polish, launch, progress]
+keywords:
+  [plan, milestones, roadmap, M0, M1, M2, M3, M4, setup, habit, brain, polish, launch, progress]
 ---
 
 # Build plan

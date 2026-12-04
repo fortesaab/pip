@@ -4,7 +4,22 @@ type: rules
 scope: repo-wide
 has_rules: true
 read_when: "Creating a branch, writing a commit message, opening or reviewing a pull request; changing .husky/*, commitlint or lint-staged config, .gitignore or .gitattributes; deciding what files may be committed."
-keywords: [git, github, branch, main, feature branch, conventional commits, commitlint, husky, lint-staged, pull request, gitignore, gitattributes, line endings]
+keywords:
+  [
+    git,
+    github,
+    branch,
+    main,
+    feature branch,
+    conventional commits,
+    commitlint,
+    husky,
+    lint-staged,
+    pull request,
+    gitignore,
+    gitattributes,
+    line endings,
+  ]
 ---
 
 # Git workflow
@@ -32,11 +47,11 @@ Examples: `feat(mobile): add swipe-to-delete row` · `fix(api): return 409 when 
 
 Installed by `npm install` (the root `prepare` script runs `husky`):
 
-| Hook | Runs | Why |
-| --- | --- | --- |
-| `pre-commit` | `lint-staged` → Prettier on staged files | Consistent formatting, fast |
-| `commit-msg` | `commitlint` (`commitlint.config.mjs`, scopes above) | Conventional Commits |
-| `pre-push` | `npm run typecheck` (all workspaces) | Type errors never reach GitHub |
+| Hook         | Runs                                                 | Why                            |
+| ------------ | ---------------------------------------------------- | ------------------------------ |
+| `pre-commit` | `lint-staged` → Prettier on staged files             | Consistent formatting, fast    |
+| `commit-msg` | `commitlint` (`commitlint.config.mjs`, scopes above) | Conventional Commits           |
+| `pre-push`   | `npm run typecheck` (all workspaces)                 | Type errors never reach GitHub |
 
 Never bypass with `--no-verify` unless the developer explicitly asks. Format everything with `npm run format`.
 

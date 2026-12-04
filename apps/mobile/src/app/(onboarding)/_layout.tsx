@@ -6,7 +6,9 @@ import { colors } from '@/lib/theme'
 export default function OnboardingLayout() {
   return (
     <OnboardingProvider>
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.linen } }} />
+      <Stack
+        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.linen } }}
+      />
     </OnboardingProvider>
   )
 }

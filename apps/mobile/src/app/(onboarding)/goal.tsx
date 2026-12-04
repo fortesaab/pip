@@ -53,9 +53,17 @@ export default function Goal() {
 
   return (
     <Screen>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <StepHeader step={3} total={3} title={t('onboarding.goal.title')} subtitle={t('onboarding.goal.subtitle')} />
+          <StepHeader
+            step={3}
+            total={3}
+            title={t('onboarding.goal.title')}
+            subtitle={t('onboarding.goal.subtitle')}
+          />
           <View style={styles.list} accessibilityRole="radiogroup">
             {presets.map((g) => (
               <OptionCard
@@ -79,8 +87,20 @@ export default function Goal() {
 
           {choice === CUSTOM && (
             <View style={styles.custom}>
-              <TextField label={t('onboarding.goal.name')} value={label} onChangeText={setLabel} maxLength={40} autoFocus />
-              <TextField label={t('onboarding.goal.target')} amount value={target} onChangeText={setTarget} placeholder="€" />
+              <TextField
+                label={t('onboarding.goal.name')}
+                value={label}
+                onChangeText={setLabel}
+                maxLength={40}
+                autoFocus
+              />
+              <TextField
+                label={t('onboarding.goal.target')}
+                amount
+                value={target}
+                onChangeText={setTarget}
+                placeholder="€"
+              />
             </View>
           )}
         </ScrollView>

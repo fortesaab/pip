@@ -4,7 +4,24 @@ type: reference
 scope: repo-wide
 has_rules: false
 read_when: "Starting work on a new screen or flow (sign-in, onboarding, Today, Add sheet, swipe delete, category library, Tonight deck, Day complete, Week, Goal, settings) and you need the screen spec location, route name, or product intent; deciding whether a feature is in v1 scope."
-keywords: [product, overview, personas, profiles, construction, student, family, freelancer, features, user flows, navigation, routes, screens, expo router, v1 scope]
+keywords:
+  [
+    product,
+    overview,
+    personas,
+    profiles,
+    construction,
+    student,
+    family,
+    freelancer,
+    features,
+    user flows,
+    navigation,
+    routes,
+    screens,
+    expo router,
+    v1 scope,
+  ]
 ---
 
 # Product overview
@@ -18,12 +35,12 @@ evening it deals three AI cards that tell you what to do next to reach your goal
 
 ## Profiles
 
-| UI name | DB `persona` | Typical day | Example goals |
-| --- | --- | --- | --- |
-| Construction / trades | `worker` | Lunch, fuel, coffee, tools; often a company allowance | New truck, send money home, emergency fund |
-| Student | `student` | Coffee, food, bus, books, going out | New laptop, summer trip, safety money |
-| Family | `family` | Groceries, kids, fuel, bills, eating out | Own home, family holiday, emergency fund |
-| Freelancer | `freelance` | Coffee, software, transport, gear, client meals | Gear upgrade, tax pot, quiet-month fund |
+| UI name               | DB `persona` | Typical day                                           | Example goals                              |
+| --------------------- | ------------ | ----------------------------------------------------- | ------------------------------------------ |
+| Construction / trades | `worker`     | Lunch, fuel, coffee, tools; often a company allowance | New truck, send money home, emergency fund |
+| Student               | `student`    | Coffee, food, bus, books, going out                   | New laptop, summer trip, safety money      |
+| Family                | `family`     | Groceries, kids, fuel, bills, eating out              | Own home, family holiday, emergency fund   |
+| Freelancer            | `freelance`  | Coffee, software, transport, gear, client meals       | Gear upgrade, tax pot, quiet-month fund    |
 
 Presets (tiles, budget options, goals): guide Appendix A.1.
 
@@ -43,18 +60,18 @@ Tonight with Pip deck + Day complete · Week · Goal · XP, coins, levels, strea
 
 ## Navigation map (Expo Router)
 
-| Route | Screen | Type | Spec |
-| --- | --- | --- | --- |
-| `/(auth)/sign-in` | Sign in | Stack | guide §4.1 |
-| `/(onboarding)/who` · `/budget` · `/goal` | Onboarding 1–3 | Stack | §4.2 |
-| `/(tabs)` (index) | Today | Custom tab bar | §4.3 |
-| `/(tabs)/week` | Week | Custom tab bar | §4.9 |
-| `/(tabs)/goal` | Goal | Custom tab bar | §4.10 |
-| `/add` | Add expense | Bottom sheet / modal | §4.4 |
-| `/categories` | Category library | Bottom sheet / modal | §4.6 |
-| `/tonight` | Swipe deck | Full-screen modal | §4.7 |
-| `/day-complete` | Celebration | Full-screen modal | §4.8 |
-| `/settings` | Settings | Stack | §13.3 |
+| Route                                     | Screen           | Type                 | Spec       |
+| ----------------------------------------- | ---------------- | -------------------- | ---------- |
+| `/(auth)/sign-in`                         | Sign in          | Stack                | guide §4.1 |
+| `/(onboarding)/who` · `/budget` · `/goal` | Onboarding 1–3   | Stack                | §4.2       |
+| `/(tabs)` (index)                         | Today            | Custom tab bar       | §4.3       |
+| `/(tabs)/week`                            | Week             | Custom tab bar       | §4.9       |
+| `/(tabs)/goal`                            | Goal             | Custom tab bar       | §4.10      |
+| `/add`                                    | Add expense      | Bottom sheet / modal | §4.4       |
+| `/categories`                             | Category library | Bottom sheet / modal | §4.6       |
+| `/tonight`                                | Swipe deck       | Full-screen modal    | §4.7       |
+| `/day-complete`                           | Celebration      | Full-screen modal    | §4.8       |
+| `/settings`                               | Settings         | Stack                | §13.3      |
 
 Cross-cutting UI: swipe-to-delete §4.5, tab bar / glass + / toasts §4.11, empty-loading-error states §4.12.
 

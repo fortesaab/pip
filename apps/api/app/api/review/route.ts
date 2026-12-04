@@ -28,7 +28,12 @@ export const GET = route(async (req: Request) => {
   if (!DAY_RE.test(day)) throw fail(422, 'bad_day')
   const db = admin()
 
-  const saved = await db.from('daily_reviews').select('*').eq('user_id', userId).eq('day', day).maybeSingle()
+  const saved = await db
+    .from('daily_reviews')
+    .select('*')
+    .eq('user_id', userId)
+    .eq('day', day)
+    .maybeSingle()
   if (saved.error) throw saved.error
   if (saved.data) return Response.json(toClient(saved.data as ReviewRow))
 
@@ -46,9 +51,17 @@ export const GET = route(async (req: Request) => {
   // Concurrent first requests: the unique (user_id, day) keeps one row; everyone reads it back.
   const insert = await db
     .from('daily_reviews')
-    .upsert({ user_id: userId, day, facts, cards, source }, { onConflict: 'user_id,day', ignoreDuplicates: true })
+    .upsert(
+      { user_id: userId, day, facts, cards, source },
+      { onConflict: 'user_id,day', ignoreDuplicates: true },
+    )
   if (insert.error) throw insert.error
-  const row = await db.from('daily_reviews').select('*').eq('user_id', userId).eq('day', day).single()
+  const row = await db
+    .from('daily_reviews')
+    .select('*')
+    .eq('user_id', userId)
+    .eq('day', day)
+    .single()
   if (row.error) throw row.error
   return Response.json(toClient(row.data as ReviewRow))
 })

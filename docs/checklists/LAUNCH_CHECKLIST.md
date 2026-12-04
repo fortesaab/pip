@@ -4,7 +4,25 @@ type: checklist
 scope: repo-wide
 has_rules: true
 read_when: "Preparing a TestFlight/Play/production release; writing the privacy policy, terms or store listing; adding a third-party service that processes user data; implementing data export, retention or account deletion; running the M4 QA pass."
-keywords: [launch, release, qa, app store, play store, privacy policy, terms, gdpr, data deletion, retention, dpa, processors, licences, testflight, store review, financial advice disclaimer]
+keywords:
+  [
+    launch,
+    release,
+    qa,
+    app store,
+    play store,
+    privacy policy,
+    terms,
+    gdpr,
+    data deletion,
+    retention,
+    dpa,
+    processors,
+    licences,
+    testflight,
+    store review,
+    financial advice disclaimer,
+  ]
 ---
 
 # Launch checklist

@@ -19,7 +19,12 @@ export default function Who() {
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <StepHeader step={1} total={3} title={t('onboarding.who.title')} subtitle={t('onboarding.who.subtitle')} />
+        <StepHeader
+          step={1}
+          total={3}
+          title={t('onboarding.who.title')}
+          subtitle={t('onboarding.who.subtitle')}
+        />
         <View style={styles.list} accessibilityRole="radiogroup">
           {PERSONAS.map((p: Persona) => (
             <OptionCard

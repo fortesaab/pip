@@ -4,7 +4,25 @@ type: runbook
 scope: repo-wide
 has_rules: false
 read_when: "Setting up the project on a new machine; onboarding a collaborator; creating or updating .env / .env.example files; running the API or Expo app locally; troubleshooting Expo Go connecting to the local API."
-keywords: [setup, install, node, git, vscode, windows, env, .env.example, expo go, npm run dev, expo start, LAN IP, accounts, clerk, supabase, vercel]
+keywords:
+  [
+    setup,
+    install,
+    node,
+    git,
+    vscode,
+    windows,
+    env,
+    .env.example,
+    expo go,
+    npm run dev,
+    expo start,
+    LAN IP,
+    accounts,
+    clerk,
+    supabase,
+    vercel,
+  ]
 ---
 
 # Local setup
@@ -19,15 +37,15 @@ keywords: [setup, install, node, git, vscode, windows, env, .env.example, expo g
 
 ## Accounts
 
-| Service | For | When |
-| --- | --- | --- |
-| GitHub | Repository | Day 1 |
-| Clerk | Sign-in (Apple, Google, phone) | Day 1 |
-| Supabase | Database (EU region, e.g. Frankfurt) | Day 1 |
-| Vercel | Host the API | Day 1 |
-| AI provider | Nightly cards | M2 |
-| Expo (EAS) | Builds | M3 |
-| Apple Developer, Google Play Console | Store release | M4 |
+| Service                              | For                                  | When  |
+| ------------------------------------ | ------------------------------------ | ----- |
+| GitHub                               | Repository                           | Day 1 |
+| Clerk                                | Sign-in (Apple, Google, phone)       | Day 1 |
+| Supabase                             | Database (EU region, e.g. Frankfurt) | Day 1 |
+| Vercel                               | Host the API                         | Day 1 |
+| AI provider                          | Nightly cards                        | M2    |
+| Expo (EAS)                           | Builds                               | M3    |
+| Apple Developer, Google Play Console | Store release                        | M4    |
 
 ## Environment files
 

@@ -16,6 +16,10 @@ const variants = StyleSheet.create({
 export type TextVariant = keyof typeof variants
 
 /** All text goes through here so type styles stay consistent (docs/design/DESIGN_SYSTEM.md). */
-export function AppText({ variant = 'body', style, ...rest }: TextProps & { variant?: TextVariant }) {
+export function AppText({
+  variant = 'body',
+  style,
+  ...rest
+}: TextProps & { variant?: TextVariant }) {
   return <Text maxFontSizeMultiplier={1.3} style={[variants[variant], style]} {...rest} />
 }

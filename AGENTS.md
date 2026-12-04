@@ -8,13 +8,13 @@ Humans: read this too — it is the short version of how we work.
 **Pip** — a simple daily money app. Tap what you spend, watch one number ("left today"), and every evening swipe
 three AI cards that move you closer to your goal.
 
-| Part | Path | Stack |
-| --- | --- | --- |
-| Mobile app | `apps/mobile` | Expo (React Native) · Expo Router · Reanimated · Gesture Handler · TanStack Query |
-| API | `apps/api` | Next.js (App Router, route handlers only) · hosted on Vercel |
-| Shared code | `packages/shared` | Types, XP constants, tip rules (`ruleCards`), money helpers |
-| Database | `supabase/` | Supabase Postgres + RLS · migrations and seed |
-| Auth | — | Clerk (Apple, Google, phone) as Supabase third-party auth |
+| Part        | Path              | Stack                                                                             |
+| ----------- | ----------------- | --------------------------------------------------------------------------------- |
+| Mobile app  | `apps/mobile`     | Expo (React Native) · Expo Router · Reanimated · Gesture Handler · TanStack Query |
+| API         | `apps/api`        | Next.js (App Router, route handlers only) · hosted on Vercel                      |
+| Shared code | `packages/shared` | Types, XP constants, tip rules (`ruleCards`), money helpers                       |
+| Database    | `supabase/`       | Supabase Postgres + RLS · migrations and seed                                     |
+| Auth        | —                 | Clerk (Apple, Google, phone) as Supabase third-party auth                         |
 
 Monorepo with **npm workspaces** (`apps/*`, `packages/*`). Source material: `docs/source/pip-build-guide.pdf`
 (product & build guide v1.0) and the interactive prototype (source of truth for look and motion).

@@ -8,7 +8,17 @@ import { AppText } from './AppText'
 import { CategoryIcon } from './CategoryIcon'
 
 /** One-tap logging tile: tap = log the usual amount (guide §4.3). */
-export function Tile({ category, currency, soft, onPress }: { category: UserCategory; currency: string; soft: string; onPress: () => void }) {
+export function Tile({
+  category,
+  currency,
+  soft,
+  onPress,
+}: {
+  category: UserCategory
+  currency: string
+  soft: string
+  onPress: () => void
+}) {
   const { t, lang } = useT()
   const amount = money(category.default_amount, currency, lang)
   return (

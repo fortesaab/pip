@@ -47,7 +47,18 @@ export const radius = {
   fab: 22,
 } as const
 
-export const space = { 4: 4, 6: 6, 8: 8, 10: 10, 12: 12, 14: 14, 16: 16, 18: 18, 20: 20, 24: 24 } as const
+export const space = {
+  4: 4,
+  6: 6,
+  8: 8,
+  10: 10,
+  12: 12,
+  14: 14,
+  16: 16,
+  18: 18,
+  20: 20,
+  24: 24,
+} as const
 export const screenPadding = 18
 export const minTouch = 44
 

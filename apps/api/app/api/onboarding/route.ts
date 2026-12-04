@@ -29,12 +29,26 @@ export const POST = route(async (req: Request) => {
     .filter((c) => library.has(c.id))
     .map((c, i) => {
       const l = library.get(c.id)!
-      return { user_id: userId, library_id: l.id, label: l.label, icon: l.icon, default_amount: c.amount, sort: i }
+      return {
+        user_id: userId,
+        library_id: l.id,
+        label: l.label,
+        icon: l.icon,
+        default_amount: c.amount,
+        sort: i,
+      }
     })
-  const cats = await db.from('user_categories').upsert(categories, { onConflict: 'user_id,library_id' })
+  const cats = await db
+    .from('user_categories')
+    .upsert(categories, { onConflict: 'user_id,library_id' })
   if (cats.error) throw cats.error
 
-  const activeGoal = await db.from('goals').select('id').eq('user_id', userId).eq('status', 'active').maybeSingle()
+  const activeGoal = await db
+    .from('goals')
+    .select('id')
+    .eq('user_id', userId)
+    .eq('status', 'active')
+    .maybeSingle()
   if (activeGoal.error) throw activeGoal.error
   if (!activeGoal.data) {
     const goal = await db.from('goals').insert({ user_id: userId, ...body.goal })

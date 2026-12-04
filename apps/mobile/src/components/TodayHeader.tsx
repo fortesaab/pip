@@ -12,7 +12,11 @@ export function TodayHeader({ profile }: { profile: Profile }) {
   const { t, lang } = useT()
   const level = levelFromXp(profile.xp)
   const accent = accents[profile.persona]
-  const date = new Intl.DateTimeFormat(lang, { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date())
+  const date = new Intl.DateTimeFormat(lang, {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  }).format(new Date())
 
   return (
     <View style={styles.wrap}>
@@ -26,13 +30,21 @@ export function TodayHeader({ profile }: { profile: Profile }) {
         <View
           style={[styles.chip, { backgroundColor: accent.soft, borderColor: accent.line }]}
           accessible
-          accessibilityLabel={t('today.levelA11y', { level, title: levelTitle(profile.persona, level), xp: profile.xp })}
+          accessibilityLabel={t('today.levelA11y', {
+            level,
+            title: levelTitle(profile.persona, level),
+            xp: profile.xp,
+          })}
         >
           <AppText variant="label" style={{ color: accent.ink }}>
             Lv {level} · {levelTitle(profile.persona, level)}
           </AppText>
         </View>
-        <View style={styles.chip} accessible accessibilityLabel={t('today.streak', { n: profile.streak })}>
+        <View
+          style={styles.chip}
+          accessible
+          accessibilityLabel={t('today.streak', { n: profile.streak })}
+        >
           <Flame size={16} color={colors.over} />
           <AppText variant="label" style={styles.tabular}>
             {profile.streak}
@@ -44,7 +56,13 @@ export function TodayHeader({ profile }: { profile: Profile }) {
 }
 
 const styles = StyleSheet.create({
-  wrap: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 12, paddingTop: 8 },
+  wrap: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: 12,
+    paddingTop: 8,
+  },
   text: { flex: 1, gap: 2 },
   chips: { alignItems: 'flex-end', gap: 6 },
   chip: {

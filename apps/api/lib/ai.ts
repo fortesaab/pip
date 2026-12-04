@@ -36,7 +36,10 @@ const numbersIn = (s: string) => s.match(/\d+(?:[.,]\d+)?/g)?.map((n) => n.repla
  * Ask the model to reword the rule cards. Throws on any problem — the caller keeps the rule cards.
  * The AI only returns words; ids, slots, icons and amounts always come from ruleCards().
  */
-export async function writeCards(facts: Facts, rules: Card[]): Promise<Pick<Card, 'title' | 'body' | 'impact'>[]> {
+export async function writeCards(
+  facts: Facts,
+  rules: Card[],
+): Promise<Pick<Card, 'title' | 'body' | 'impact'>[]> {
   const { ANTHROPIC_API_KEY, AI_MODEL } = env()
   if (!ANTHROPIC_API_KEY || !AI_MODEL) throw new Error('ai_not_configured')
 
@@ -50,7 +53,10 @@ export async function writeCards(facts: Facts, rules: Card[]): Promise<Pick<Card
       max_tokens: 700,
       system: systemPrompt(facts.language, facts.currency, slots),
       messages: [
-        { role: 'user', content: JSON.stringify({ ...facts, slots, suggested_impacts: suggested }) },
+        {
+          role: 'user',
+          content: JSON.stringify({ ...facts, slots, suggested_impacts: suggested }),
+        },
       ],
     },
     { timeout: 6000 },
@@ -61,7 +67,10 @@ export async function writeCards(facts: Facts, rules: Card[]): Promise<Pick<Card
   const out = Output.parse(JSON.parse(json))
 
   // Every number in the words must already exist in the facts or the rule cards.
-  const allowed = new Set([...numbersIn(JSON.stringify(facts)), ...numbersIn(JSON.stringify(rules))])
+  const allowed = new Set([
+    ...numbersIn(JSON.stringify(facts)),
+    ...numbersIn(JSON.stringify(rules)),
+  ])
   out.cards.forEach((c, i) => {
     if (c.slot !== slots[i]) throw new Error('slot_mismatch')
     for (const n of numbersIn(`${c.title} ${c.body} ${c.impact}`)) {

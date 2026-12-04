@@ -4,7 +4,21 @@ type: rules
 scope: repo-wide
 has_rules: true
 read_when: "Changing how or when XP, coins, levels, titles, streak or badges are awarded or displayed; editing award()/triggers, /api/review/close or /api/onboarding reward logic; building the level chip, Goal level card, badges, heartbeat cue or store-review prompt."
-keywords: [xp, coins, level, titles, streak, badges, rewards, gamification, heartbeat, rating prompt, expo-store-review, award]
+keywords:
+  [
+    xp,
+    coins,
+    level,
+    titles,
+    streak,
+    badges,
+    rewards,
+    gamification,
+    heartbeat,
+    rating prompt,
+    expo-store-review,
+    award,
+  ]
 ---
 
 # Gamification
@@ -14,15 +28,15 @@ API) so nobody can edit their score.
 
 ## Reward table
 
-| Action | XP | Coins | Awarded by |
-| --- | --- | --- | --- |
-| Finish onboarding | +50 | +10 | API (once) |
-| Log an expense (tile or sheet) | +10 | +1 | DB trigger on insert (max 20 rewarded logs/day) |
-| Delete / undo-delete an expense logged today | −10 / +10 | −1 / +1 | DB trigger on `deleted_at` change |
-| Add a category from the library (after onboarding) | +5 | 0 | DB trigger (first time per category) |
-| Add money to the goal manually | +5 | 0 | DB trigger on contribution |
-| Close the day (finish the 3 cards) | +30 | +5 | `POST /api/review/close` |
-| Each card answered "Do it" | +20 | +2 | `POST /api/review/close` |
+| Action                                             | XP        | Coins   | Awarded by                                      |
+| -------------------------------------------------- | --------- | ------- | ----------------------------------------------- |
+| Finish onboarding                                  | +50       | +10     | API (once)                                      |
+| Log an expense (tile or sheet)                     | +10       | +1      | DB trigger on insert (max 20 rewarded logs/day) |
+| Delete / undo-delete an expense logged today       | −10 / +10 | −1 / +1 | DB trigger on `deleted_at` change               |
+| Add a category from the library (after onboarding) | +5        | 0       | DB trigger (first time per category)            |
+| Add money to the goal manually                     | +5        | 0       | DB trigger on contribution                      |
+| Close the day (finish the 3 cards)                 | +30       | +5      | `POST /api/review/close`                        |
+| Each card answered "Do it"                         | +20       | +2      | `POST /api/review/close`                        |
 
 XP and coins never go below 0.
 
@@ -30,13 +44,13 @@ XP and coins never go below 0.
 
 `level = floor(xp / 100) + 1` — implement once in `packages/shared` and reuse.
 
-| Lv | Construction (`worker`) | Student | Family | Freelancer (`freelance`) |
-| --- | --- | --- | --- | --- |
-| 1 | Apprentice | Freshman | Planner | Starter |
-| 2 | Builder | Scholar | Home hero | Pro |
-| 3 | Foreman | Dean's list | Family CFO | Studio boss |
-| 4 | Site boss | Graduate | Captain | Icon |
-| 5+ | Legend | Legend | Legend | Legend |
+| Lv  | Construction (`worker`) | Student     | Family     | Freelancer (`freelance`) |
+| --- | ----------------------- | ----------- | ---------- | ------------------------ |
+| 1   | Apprentice              | Freshman    | Planner    | Starter                  |
+| 2   | Builder                 | Scholar     | Home hero  | Pro                      |
+| 3   | Foreman                 | Dean's list | Family CFO | Studio boss              |
+| 4   | Site boss               | Graduate    | Captain    | Icon                     |
+| 5+  | Legend                  | Legend      | Legend     | Legend                   |
 
 ## Streak
 

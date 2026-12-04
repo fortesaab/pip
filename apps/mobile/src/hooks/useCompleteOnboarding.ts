@@ -23,9 +23,15 @@ export function useCompleteOnboarding() {
         language: lang,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         goal: draft.goal,
-        categories: PRESETS[draft.persona].tiles.map((t) => ({ id: t.libraryId, amount: t.amount })),
+        categories: PRESETS[draft.persona].tiles.map((t) => ({
+          id: t.libraryId,
+          amount: t.amount,
+        })),
       }
-      return api<{ ok: true; xp: number; coins: number }>('/api/onboarding', { method: 'POST', body })
+      return api<{ ok: true; xp: number; coins: number }>('/api/onboarding', {
+        method: 'POST',
+        body,
+      })
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.profile }),
   })

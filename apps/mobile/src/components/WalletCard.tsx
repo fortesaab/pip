@@ -26,7 +26,9 @@ export function WalletCard({ budget, spent, currency, accent }: Props) {
       style={styles.card}
       accessible
       accessibilityLabel={
-        over ? t('today.a11yOver', { over: m(-left), spent: m(spent) }) : t('today.a11yLeft', { left: m(left), spent: m(spent) })
+        over
+          ? t('today.a11yOver', { over: m(-left), spent: m(spent) })
+          : t('today.a11yLeft', { left: m(left), spent: m(spent) })
       }
     >
       <View style={styles.row}>
@@ -47,7 +49,12 @@ export function WalletCard({ budget, spent, currency, accent }: Props) {
         </View>
       </View>
       <View style={styles.track}>
-        <View style={[styles.fill, { width: `${ratio * 100}%`, backgroundColor: over ? colors.over : accent }]} />
+        <View
+          style={[
+            styles.fill,
+            { width: `${ratio * 100}%`, backgroundColor: over ? colors.over : accent },
+          ]}
+        />
       </View>
     </View>
   )

@@ -29,13 +29,21 @@ export default function Today() {
   const log = useLogExpense()
   const remove = useDeleteExpense()
 
-  const byId = useMemo(() => new Map((categories.data ?? []).map((c) => [c.id, c])), [categories.data])
+  const byId = useMemo(
+    () => new Map((categories.data ?? []).map((c) => [c.id, c])),
+    [categories.data],
+  )
   const summary = useMemo(
     () =>
       summarizeDay(
         (expenses.data ?? []).map((e) => {
           const c = byId.get(e.category_id)
-          return { amount: e.amount, key: c?.library_id ?? c?.label ?? 'other', label: c?.label ?? '', icon: c?.icon ?? 'tag' }
+          return {
+            amount: e.amount,
+            key: c?.library_id ?? c?.label ?? 'other',
+            label: c?.label ?? '',
+            icon: c?.icon ?? 'tag',
+          }
         }),
         profile.data?.daily_budget ?? 0,
       ),
@@ -67,7 +75,12 @@ export default function Today() {
         ) : (
           <>
             <TodayHeader profile={p} />
-            <WalletCard budget={p.daily_budget} spent={summary.spent} currency={p.currency} accent={accent.accent} />
+            <WalletCard
+              budget={p.daily_budget}
+              spent={summary.spent}
+              currency={p.currency}
+              accent={accent.accent}
+            />
 
             <View style={styles.grid}>
               {(categories.data ?? []).map((c) => (
@@ -76,7 +89,9 @@ export default function Today() {
                   category={c}
                   currency={p.currency}
                   soft={accent.soft}
-                  onPress={() => log({ categoryId: c.id, amount: c.default_amount, label: c.label, day })}
+                  onPress={() =>
+                    log({ categoryId: c.id, amount: c.default_amount, label: c.label, day })
+                  }
                 />
               ))}
             </View>

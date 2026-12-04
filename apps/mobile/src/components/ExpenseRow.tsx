@@ -20,7 +20,9 @@ interface Props {
 export function ExpenseRow({ expense, label, icon, currency, onDelete }: Props) {
   const { t, lang } = useT()
   const amount = money(expense.amount, currency, lang)
-  const time = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit' }).format(new Date(expense.spent_at))
+  const time = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit' }).format(
+    new Date(expense.spent_at),
+  )
   return (
     <View style={styles.row}>
       <CategoryIcon name={icon} size={40} />
@@ -63,5 +65,11 @@ const styles = StyleSheet.create({
   },
   text: { flex: 1, gap: 2 },
   amount: { fontVariant: ['tabular-nums'], fontSize: 16 },
-  delete: { width: minTouch, height: minTouch, borderRadius: minTouch / 2, alignItems: 'center', justifyContent: 'center' },
+  delete: {
+    width: minTouch,
+    height: minTouch,
+    borderRadius: minTouch / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 })

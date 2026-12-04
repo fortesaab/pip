@@ -4,7 +4,26 @@ type: rules
 scope: repo-wide
 has_rules: true
 read_when: "Writing or reviewing any TypeScript/TSX code; creating a new file, component, hook, util, type or package; adding a dependency; adding an environment variable; adding user-facing text; configuring tsconfig, ESLint or Prettier."
-keywords: [conventions, typescript, strict, naming, PascalCase, camelCase, kebab-case, imports, alias, eslint, prettier, tanstack query, zod, i18n, env, dependencies, expo install]
+keywords:
+  [
+    conventions,
+    typescript,
+    strict,
+    naming,
+    PascalCase,
+    camelCase,
+    kebab-case,
+    imports,
+    alias,
+    eslint,
+    prettier,
+    tanstack query,
+    zod,
+    i18n,
+    env,
+    dependencies,
+    expo install,
+  ]
 ---
 
 # Conventions
@@ -17,19 +36,19 @@ keywords: [conventions, typescript, strict, naming, PascalCase, camelCase, kebab
 
 ## Naming
 
-| Thing | Style | Example |
-| --- | --- | --- |
-| React component file + export | PascalCase | `components/WalletCard.tsx` → `WalletCard` |
-| Hook | camelCase, `use` prefix | `hooks/useExpenses.ts` |
-| Util / lib module | camelCase | `lib/money.ts` |
-| Expo Router route file | kebab-case (URL) | `app/day-complete.tsx` |
-| Constants | SCREAMING_SNAKE_CASE | `XP_PER_LOG` |
-| DB tables/columns, API error codes | snake_case | `daily_reviews`, `already_closed` |
-| Types / interfaces | PascalCase, no `I` prefix | `Expense`, `Card` |
-| i18n keys | dot.case by area | `home.left`, `toast.logged` |
+| Thing                              | Style                     | Example                                    |
+| ---------------------------------- | ------------------------- | ------------------------------------------ |
+| React component file + export      | PascalCase                | `components/WalletCard.tsx` → `WalletCard` |
+| Hook                               | camelCase, `use` prefix   | `hooks/useExpenses.ts`                     |
+| Util / lib module                  | camelCase                 | `lib/money.ts`                             |
+| Expo Router route file             | kebab-case (URL)          | `app/day-complete.tsx`                     |
+| Constants                          | SCREAMING_SNAKE_CASE      | `XP_PER_LOG`                               |
+| DB tables/columns, API error codes | snake_case                | `daily_reviews`, `already_closed`          |
+| Types / interfaces                 | PascalCase, no `I` prefix | `Expense`, `Card`                          |
+| i18n keys                          | dot.case by area          | `home.left`, `toast.logged`                |
 
-Use the product's domain words consistently: *expense, category, tile, goal, contribution, review, card, slot, streak,
-day*. Do not introduce synonyms (e.g. "transaction", "budget item").
+Use the product's domain words consistently: _expense, category, tile, goal, contribution, review, card, slot, streak,
+day_. Do not introduce synonyms (e.g. "transaction", "budget item").
 
 ## Folders (mobile, all under `apps/mobile/src/`)
 

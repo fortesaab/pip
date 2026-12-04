@@ -10,3 +10,4 @@ package-lock.json
 apps/mobile/ios
 apps/mobile/android
 docs/source
+docs/INDEX.md

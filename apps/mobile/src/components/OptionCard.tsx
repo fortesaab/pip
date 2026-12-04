@@ -29,7 +29,11 @@ export function OptionCard({ title, subtitle, icon, selected, onPress, accent }:
       }}
       style={({ pressed }) => [
         styles.card,
-        selected && { borderColor: accent?.line ?? colors.ink, backgroundColor: accent?.soft ?? colors.card, borderWidth: 2 },
+        selected && {
+          borderColor: accent?.line ?? colors.ink,
+          backgroundColor: accent?.soft ?? colors.card,
+          borderWidth: 2,
+        },
         pressed && styles.pressed,
       ]}
     >
@@ -40,7 +44,9 @@ export function OptionCard({ title, subtitle, icon, selected, onPress, accent }:
         </AppText>
         {subtitle ? <AppText variant="muted">{subtitle}</AppText> : null}
       </View>
-      <View style={[styles.radio, selected && styles.radioOn]}>{selected ? <View style={styles.dot} /> : null}</View>
+      <View style={[styles.radio, selected && styles.radioOn]}>
+        {selected ? <View style={styles.dot} /> : null}
+      </View>
     </Pressable>
   )
 }
@@ -61,7 +67,15 @@ const styles = StyleSheet.create({
   pressed: { transform: [{ scale: 0.98 }] },
   text: { flex: 1, gap: 2 },
   title: { fontSize: 16 },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.lineStrong, alignItems: 'center', justifyContent: 'center' },
+  radio: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 2,
+    borderColor: colors.lineStrong,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   radioOn: { borderColor: colors.ink },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.ink },
 })

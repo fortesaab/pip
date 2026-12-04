@@ -1,6 +1,22 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
-import Animated, { FadeInDown, FadeOutDown, useAnimatedStyle, useSharedValue, withTiming, Easing } from 'react-native-reanimated'
+import Animated, {
+  FadeInDown,
+  FadeOutDown,
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+  Easing,
+} from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { haptics } from '@/lib/haptics'
@@ -23,7 +39,13 @@ interface ToastState extends ToastInput {
 const ToastContext = createContext<(t: ToastInput) => void>(() => {})
 
 /** One toast at a time, above the tab bar, never blocking input (guardrails 8, 11). */
-export function ToastProvider({ children, bottomOffset = 96 }: { children: ReactNode; bottomOffset?: number }) {
+export function ToastProvider({
+  children,
+  bottomOffset = 96,
+}: {
+  children: ReactNode
+  bottomOffset?: number
+}) {
   const [toast, setToast] = useState<ToastState | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const insets = useSafeAreaInsets()
@@ -40,7 +62,10 @@ export function ToastProvider({ children, bottomOffset = 96 }: { children: React
   return (
     <ToastContext.Provider value={show}>
       {children}
-      <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, styles.layer, { bottom: insets.bottom + bottomOffset }]}>
+      <View
+        pointerEvents="box-none"
+        style={[StyleSheet.absoluteFill, styles.layer, { bottom: insets.bottom + bottomOffset }]}
+      >
         {toast && <ToastView key={toast.id} toast={toast} onClose={() => setToast(null)} />}
       </View>
     </ToastContext.Provider>
@@ -63,7 +88,12 @@ function ToastView({ toast, onClose }: { toast: ToastState; onClose: () => void 
       accessibilityLiveRegion="polite"
       accessibilityRole="alert"
     >
-      <View style={[styles.dot, { backgroundColor: toast.tone === 'danger' ? colors.danger : colors.sprout }]} />
+      <View
+        style={[
+          styles.dot,
+          { backgroundColor: toast.tone === 'danger' ? colors.danger : colors.sprout },
+        ]}
+      />
       <AppText style={styles.message} numberOfLines={2}>
         {toast.message}
       </AppText>

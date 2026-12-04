@@ -21,16 +21,29 @@ export default function Budget() {
   const { draft, update } = useOnboarding()
   const preset = PRESETS[draft.persona ?? 'worker']
   const isPreset = draft.dailyBudget !== null && preset.budgetOptions.includes(draft.dailyBudget)
-  const [custom, setCustom] = useState(isPreset || draft.dailyBudget === null ? '' : String(draft.dailyBudget))
+  const [custom, setCustom] = useState(
+    isPreset || draft.dailyBudget === null ? '' : String(draft.dailyBudget),
+  )
   const customValue = parseAmount(custom)
-  const customError = custom && !(customValue > 0 && customValue <= 10000) ? t('onboarding.budget.invalid') : undefined
+  const customError =
+    custom && !(customValue > 0 && customValue <= 10000)
+      ? t('onboarding.budget.invalid')
+      : undefined
   const valid = !!draft.dailyBudget && draft.dailyBudget > 0 && !customError
 
   return (
     <Screen>
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <StepHeader step={2} total={3} title={t('onboarding.budget.title')} subtitle={t('onboarding.budget.subtitle')} />
+          <StepHeader
+            step={2}
+            total={3}
+            title={t('onboarding.budget.title')}
+            subtitle={t('onboarding.budget.subtitle')}
+          />
 
           <View style={styles.chips} accessibilityRole="radiogroup">
             {preset.budgetOptions.map((amount) => (

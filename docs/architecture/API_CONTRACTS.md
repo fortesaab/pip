@@ -4,7 +4,25 @@ type: rules
 scope: apps/api
 has_rules: true
 read_when: "Adding or changing a route handler in apps/api/app/api/**; changing request/response shapes for /api/onboarding, /api/review, /api/review/close or /api/account; changing apps/mobile/lib/api.ts or any hook that calls the API; touching proxy.ts/middleware, Clerk server auth, rate limiting or error handling."
-keywords: [api, next.js, route handler, endpoint, onboarding, review, close, account, clerk, bearer token, zod, 401, 409, 422, rate limit, idempotency]
+keywords:
+  [
+    api,
+    next.js,
+    route handler,
+    endpoint,
+    onboarding,
+    review,
+    close,
+    account,
+    clerk,
+    bearer token,
+    zod,
+    401,
+    409,
+    422,
+    rate limit,
+    idempotency,
+  ]
 ---
 
 # API contracts
@@ -15,12 +33,12 @@ client from `lib/server.ts`.
 
 ## Endpoints
 
-| Endpoint | Request | Response |
-| --- | --- | --- |
-| `POST /api/onboarding` | `{ persona, daily_budget, budget_source, currency, language, timezone, goal: { label, icon, target }, categories: [{ id, amount }] }` | `{ ok: true, xp: 50, coins: 10 }` — idempotent: does nothing if already onboarded |
-| `GET /api/review?day=YYYY-MM-DD` | — | `{ day, source: "ai"\|"rules", closed, totals: { daily, spent, left }, cards: [{ id, slot, tag, icon, title, body, impact, amount? }] ×3 }` |
-| `POST /api/review/close` | `{ day, decisions: [{ id, decision: "do"\|"skip" }] (max 3) }` | `{ streak, xp, coins, moved, level }` · `409` if already closed |
-| `DELETE /api/account` | — | `204` — deletes Clerk user and profile row (cascade) |
+| Endpoint                         | Request                                                                                                                               | Response                                                                                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `POST /api/onboarding`           | `{ persona, daily_budget, budget_source, currency, language, timezone, goal: { label, icon, target }, categories: [{ id, amount }] }` | `{ ok: true, xp: 50, coins: 10 }` — idempotent: does nothing if already onboarded                                                           |
+| `GET /api/review?day=YYYY-MM-DD` | —                                                                                                                                     | `{ day, source: "ai"\|"rules", closed, totals: { daily, spent, left }, cards: [{ id, slot, tag, icon, title, body, impact, amount? }] ×3 }` |
+| `POST /api/review/close`         | `{ day, decisions: [{ id, decision: "do"\|"skip" }] (max 3) }`                                                                        | `{ streak, xp, coins, moved, level }` · `409` if already closed                                                                             |
+| `DELETE /api/account`            | —                                                                                                                                     | `204` — deletes Clerk user and profile row (cascade)                                                                                        |
 
 ## Binding rules
 

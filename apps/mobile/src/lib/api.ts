@@ -18,7 +18,10 @@ export function useApi() {
   const { getToken } = useAuth()
 
   return useCallback(
-    async <T>(path: string, init: { method?: 'GET' | 'POST' | 'DELETE'; body?: unknown } = {}): Promise<T> => {
+    async <T>(
+      path: string,
+      init: { method?: 'GET' | 'POST' | 'DELETE'; body?: unknown } = {},
+    ): Promise<T> => {
       const token = await getToken()
       let res: Response
       try {

@@ -1,11 +1,25 @@
 import { useEffect } from 'react'
 import { type DimensionValue, StyleSheet } from 'react-native'
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated'
 
 import { colors } from '@/lib/theme'
 
 /** Placeholder block while data loads (guardrail 1). Pulses unless Reduce Motion is on. */
-export function Skeleton({ height, width = '100%', radius = 18 }: { height: number; width?: DimensionValue; radius?: number }) {
+export function Skeleton({
+  height,
+  width = '100%',
+  radius = 18,
+}: {
+  height: number
+  width?: DimensionValue
+  radius?: number
+}) {
   const reduce = useReducedMotion()
   const opacity = useSharedValue(1)
   useEffect(() => {

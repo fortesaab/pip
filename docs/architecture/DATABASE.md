@@ -4,7 +4,25 @@ type: rules
 scope: supabase
 has_rules: true
 read_when: "Writing or changing a SQL migration, table, column, index, RLS policy, grant, trigger or seed in supabase/; writing Supabase queries in apps/mobile hooks or apps/api; handling money amounts, dates/days, soft delete or client_id; touching xp, coins, streak or goals.saved."
-keywords: [supabase, postgres, schema, migration, RLS, row level security, grants, trigger, soft delete, deleted_at, client_id, day, timezone, numeric, xp_events, daily_reviews]
+keywords:
+  [
+    supabase,
+    postgres,
+    schema,
+    migration,
+    RLS,
+    row level security,
+    grants,
+    trigger,
+    soft delete,
+    deleted_at,
+    client_id,
+    day,
+    timezone,
+    numeric,
+    xp_events,
+    daily_reviews,
+  ]
 ---
 
 # Database
@@ -14,16 +32,16 @@ describes the rules the schema must keep.
 
 ## Tables
 
-| Table | Purpose | Key columns |
-| --- | --- | --- |
-| `profiles` | One row per user; settings and scores | `id` (Clerk id), `persona`, `daily_budget`, `budget_source`, `xp`, `coins`, `streak`, `last_closed_on`, `timezone`, `language`, `hints`, `onboarded_at` |
-| `category_library` | 26 ready-made categories (seed) | `id`, `label`, `icon`, `default_amount`, `keywords` (EN + SQ) |
-| `user_categories` | A user's active tiles (library or custom) | `library_id` (null = custom), `label`, `icon`, `default_amount`, `sort`, `active` |
-| `expenses` | Every logged expense | `category_id`, `amount`, `note` (≤60), `spent_at`, `day`, `deleted_at`, `client_id` |
-| `goals` | The active goal (max one active per user) | `label`, `icon`, `target`, `saved`, `status` |
-| `goal_contributions` | Money moved to the goal | `goal_id`, `amount`, `source` (`manual`/`leftover`), `day` |
-| `daily_reviews` | Tonight's cards and decisions | `day`, `facts`, `cards`, `decisions`, `source` (`ai`/`rules`), `closed_at` |
-| `xp_events` | Ledger of every reward | `source`, `xp`, `coins`, `ref_id` |
+| Table                | Purpose                                   | Key columns                                                                                                                                             |
+| -------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `profiles`           | One row per user; settings and scores     | `id` (Clerk id), `persona`, `daily_budget`, `budget_source`, `xp`, `coins`, `streak`, `last_closed_on`, `timezone`, `language`, `hints`, `onboarded_at` |
+| `category_library`   | 26 ready-made categories (seed)           | `id`, `label`, `icon`, `default_amount`, `keywords` (EN + SQ)                                                                                           |
+| `user_categories`    | A user's active tiles (library or custom) | `library_id` (null = custom), `label`, `icon`, `default_amount`, `sort`, `active`                                                                       |
+| `expenses`           | Every logged expense                      | `category_id`, `amount`, `note` (≤60), `spent_at`, `day`, `deleted_at`, `client_id`                                                                     |
+| `goals`              | The active goal (max one active per user) | `label`, `icon`, `target`, `saved`, `status`                                                                                                            |
+| `goal_contributions` | Money moved to the goal                   | `goal_id`, `amount`, `source` (`manual`/`leftover`), `day`                                                                                              |
+| `daily_reviews`      | Tonight's cards and decisions             | `day`, `facts`, `cards`, `decisions`, `source` (`ai`/`rules`), `closed_at`                                                                              |
+| `xp_events`          | Ledger of every reward                    | `source`, `xp`, `coins`, `ref_id`                                                                                                                       |
 
 ## Binding rules
 
@@ -47,11 +65,11 @@ describes the rules the schema must keep.
 
 ## Server functions (service role only)
 
-| Function | Purpose |
-| --- | --- |
-| `award(user, source, xp, coins, ref)` | Ledger + score update; the only way scores change |
-| `close_day(user, day, decisions)` | Atomic, idempotent day close: claims the review (`closed_at is null`), moves the leftover, awards XP/coins, updates streak. Returns `{error}` (`already_closed`, `no_review`) or `{streak, xp, coins, moved, level}` |
-| `local_today(user)` | The user's local date from `profiles.timezone` |
+| Function                              | Purpose                                                                                                                                                                                                              |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `award(user, source, xp, coins, ref)` | Ledger + score update; the only way scores change                                                                                                                                                                    |
+| `close_day(user, day, decisions)`     | Atomic, idempotent day close: claims the review (`closed_at is null`), moves the leftover, awards XP/coins, updates streak. Returns `{error}` (`already_closed`, `no_review`) or `{streak, xp, coins, moved, level}` |
+| `local_today(user)`                   | The user's local date from `profiles.timezone`                                                                                                                                                                       |
 
 Reward caps: 20 rewarded logs and 3 rewarded manual goal contributions per rolling 24 h.
 

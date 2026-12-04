@@ -5,6 +5,7 @@
 ## Screenshots / recording (UI changes)
 
 ## Checklist
+
 - [ ] Routed through `docs/INDEX.md`; matched docs followed
 - [ ] Guardrails considered (`docs/ENGINEERING_GUARDRAILS.md`) — list which apply:
 - [ ] Loading / empty / error / offline states handled

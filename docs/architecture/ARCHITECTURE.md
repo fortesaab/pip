@@ -4,7 +4,20 @@ type: rules
 scope: repo-wide
 has_rules: true
 read_when: "Creating or moving folders/files in apps/, packages/ or supabase/; deciding whether logic belongs in the Expo app, the Next.js API, a database trigger or packages/shared; adding a new endpoint, service or external integration; anything touching how the app talks to Supabase, Clerk or the API."
-keywords: [architecture, monorepo, npm workspaces, apps/mobile, apps/api, packages/shared, supabase, clerk, trust boundary, data flow, service role]
+keywords:
+  [
+    architecture,
+    monorepo,
+    npm workspaces,
+    apps/mobile,
+    apps/api,
+    packages/shared,
+    supabase,
+    clerk,
+    trust boundary,
+    data flow,
+    service role,
+  ]
 ---
 
 # Architecture
@@ -24,13 +37,13 @@ Expo app ──(Clerk session token)──▶ Supabase (Postgres + RLS + trigger
 
 ## Who does what (binding)
 
-| Piece | Owns | Must never |
-| --- | --- | --- |
-| `apps/mobile` (Expo) | All UI and animation; reads/writes the user's own rows (expenses, user categories, goal contributions, goal edits); optimistic updates; offline queue; local notifications. | Hold a secret; write `xp`, `coins`, `streak`, `goals.saved`; call the AI directly. |
-| Clerk | Sign-in, sessions, user ids (`user_…`). Its session token goes to Supabase and the API. | — |
-| Supabase | Data, RLS by `auth.jwt()->>'sub'`, triggers that award XP for logs and keep `goals.saved` in sync, category library seed. | — |
-| `apps/api` (Next.js) | Verify Clerk token; compute facts; call AI; validate; write `daily_reviews`; close the day (streak, XP, coins, leftover contribution); onboarding; account deletion. Uses the service-role key. | Trust numbers sent by the client for rewards; expose the service-role key. |
-| `packages/shared` | Pure, platform-agnostic code used by both app and API: types, XP/level constants, `ruleCards()` and habit table, money/day helpers. | Import React, React Native, Next.js, or any SDK client. No side effects. |
+| Piece                | Owns                                                                                                                                                                                            | Must never                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `apps/mobile` (Expo) | All UI and animation; reads/writes the user's own rows (expenses, user categories, goal contributions, goal edits); optimistic updates; offline queue; local notifications.                     | Hold a secret; write `xp`, `coins`, `streak`, `goals.saved`; call the AI directly. |
+| Clerk                | Sign-in, sessions, user ids (`user_…`). Its session token goes to Supabase and the API.                                                                                                         | —                                                                                  |
+| Supabase             | Data, RLS by `auth.jwt()->>'sub'`, triggers that award XP for logs and keep `goals.saved` in sync, category library seed.                                                                       | —                                                                                  |
+| `apps/api` (Next.js) | Verify Clerk token; compute facts; call AI; validate; write `daily_reviews`; close the day (streak, XP, coins, leftover contribution); onboarding; account deletion. Uses the service-role key. | Trust numbers sent by the client for rewards; expose the service-role key.         |
+| `packages/shared`    | Pure, platform-agnostic code used by both app and API: types, XP/level constants, `ruleCards()` and habit table, money/day helpers.                                                             | Import React, React Native, Next.js, or any SDK client. No side effects.           |
 
 ## Repository layout
 

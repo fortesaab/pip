@@ -4,7 +4,25 @@ type: status
 scope: repo-wide
 has_rules: false
 read_when: "Implementing ruleCards/packages/shared, POST /api/review/close, goal_contributions, the persona/profile mapping, proxy.ts vs middleware.ts, or the schema migration; or when you find a conflict between the guide and the docs."
-keywords: [open questions, decisions, risks, inconsistencies, idempotency, transaction, close day, utc, current_date, persona, worker, freelance, goal contributions, xp abuse, proxy.ts, middleware.ts]
+keywords:
+  [
+    open questions,
+    decisions,
+    risks,
+    inconsistencies,
+    idempotency,
+    transaction,
+    close day,
+    utc,
+    current_date,
+    persona,
+    worker,
+    freelance,
+    goal contributions,
+    xp abuse,
+    proxy.ts,
+    middleware.ts,
+  ]
 ---
 
 # Open questions

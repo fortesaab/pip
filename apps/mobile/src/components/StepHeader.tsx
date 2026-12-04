@@ -8,13 +8,28 @@ import { colors } from '@/lib/theme'
 import { AppText } from './AppText'
 
 /** Back arrow + progress dots + title for multi-step flows. */
-export function StepHeader({ step, total, title, subtitle }: { step: number; total: number; title: string; subtitle?: string }) {
+export function StepHeader({
+  step,
+  total,
+  title,
+  subtitle,
+}: {
+  step: number
+  total: number
+  title: string
+  subtitle?: string
+}) {
   const { t } = useT()
   return (
     <View style={styles.wrap}>
       <View style={styles.top}>
         {step > 1 ? (
-          <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={12} onPress={() => router.back()}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('common.back')}
+            hitSlop={12}
+            onPress={() => router.back()}
+          >
             <ChevronLeft size={26} color={colors.ink} />
           </Pressable>
         ) : (
