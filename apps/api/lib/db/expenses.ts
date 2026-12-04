@@ -28,11 +28,18 @@ export async function createExpense(userId: string, e: CreateExpenseBody): Promi
     [userId, e.id, e.category_id, e.amount, e.note ?? null, e.day, e.spent_at],
   )
   if (inserted) return inserted
-  return maybeOne<Expense>(`select ${COLUMNS} from expenses where user_id = $1 and client_id = $2`, [userId, e.id])
+  return maybeOne<Expense>(
+    `select ${COLUMNS} from expenses where user_id = $1 and client_id = $2`,
+    [userId, e.id],
+  )
 }
 
 /** Soft delete (deleted = true) or undo it. Returns false if the expense isn't the user's. */
-export async function setExpenseDeleted(userId: string, id: string, deleted: boolean): Promise<boolean> {
+export async function setExpenseDeleted(
+  userId: string,
+  id: string,
+  deleted: boolean,
+): Promise<boolean> {
   const rows = await query(
     `update expenses set deleted_at = case when $3 then coalesce(deleted_at, now()) else null end
       where id = $2 and user_id = $1 returning id`,

@@ -19,7 +19,13 @@ export const getReview = (userId: string, day: string) =>
   )
 
 /** Save once per (user, day); a concurrent first request keeps the row that won. */
-export async function saveReview(userId: string, day: string, facts: Facts, cards: Card[], source: 'ai' | 'rules') {
+export async function saveReview(
+  userId: string,
+  day: string,
+  facts: Facts,
+  cards: Card[],
+  source: 'ai' | 'rules',
+) {
   await query(
     `insert into daily_reviews (user_id, day, facts, cards, source) values ($1, $2, $3, $4, $5)
      on conflict (user_id, day) do nothing`,

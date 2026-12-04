@@ -20,7 +20,7 @@ export function useApi() {
   return useCallback(
     async <T>(
       path: string,
-      init: { method?: 'GET' | 'POST' | 'DELETE'; body?: unknown } = {},
+      init: { method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'; body?: unknown } = {},
     ): Promise<T> => {
       const token = await getToken()
       let res: Response

@@ -60,7 +60,7 @@ export default function RootLayout() {
  * signed out → (auth) · signed in, not onboarded → (onboarding) · onboarded → the app.
  */
 function AppNavigator() {
-  const { isLoaded, isSignedIn } = useAuth()
+  const { isLoaded, isSignedIn, signOut } = useAuth()
   const profile = useProfile(!!isSignedIn)
   const ready = isLoaded && (!isSignedIn || !profile.isPending)
 
@@ -68,7 +68,7 @@ function AppNavigator() {
   if (isSignedIn && profile.isError) {
     return (
       <HideSplash>
-        <ErrorState onRetry={() => profile.refetch()} />
+        <ErrorState onRetry={() => profile.refetch()} onSignOut={() => signOut()} />
       </HideSplash>
     )
   }

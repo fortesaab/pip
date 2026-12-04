@@ -1,13 +1,13 @@
-import type { Expense } from '@pip/shared'
+import type { CreateExpenseBody, Expense } from '@pip/shared'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { randomUUID } from 'expo-crypto'
 import { useCallback } from 'react'
 
 import { useToast } from '@/components/Toast'
+import { useApi } from '@/lib/api'
 import { haptics } from '@/lib/haptics'
 import { useT } from '@/lib/i18n'
 import { keys } from '@/lib/query'
-import { useSupabase } from '@/lib/supabase'
 
 /**
  * All expense writes share one mutation scope, so they run in order: an Undo tapped before the insert
@@ -17,19 +17,10 @@ const EXPENSE_WRITES = { id: 'expense-writes' }
 
 /** Non-deleted expenses of one local day, newest first. */
 export function useExpenses(day: string) {
-  const db = useSupabase()
+  const api = useApi()
   return useQuery({
     queryKey: keys.expenses(day),
-    queryFn: async (): Promise<Expense[]> => {
-      const { data, error } = await db
-        .from('expenses')
-        .select('id, category_id, amount, note, spent_at, day, client_id')
-        .eq('day', day)
-        .is('deleted_at', null)
-        .order('spent_at', { ascending: false })
-      if (error) throw error
-      return data.map((e) => ({ ...e, amount: Number(e.amount) }))
-    },
+    queryFn: async () => (await api<{ expenses: Expense[] }>(`/api/expenses?day=${day}`)).expenses,
   })
 }
 
@@ -38,20 +29,15 @@ export function useExpenses(day: string) {
  * The database trigger moves the XP back and forth (docs/product/GAMIFICATION.md).
  */
 function useSetDeleted() {
-  const db = useSupabase()
+  const api = useApi()
   const qc = useQueryClient()
   const toast = useToast()
   const { t } = useT()
 
   return useMutation({
     scope: EXPENSE_WRITES,
-    mutationFn: async ({ expense, deleted }: { expense: Expense; deleted: boolean }) => {
-      const { error } = await db
-        .from('expenses')
-        .update({ deleted_at: deleted ? new Date().toISOString() : null })
-        .eq('id', expense.id)
-      if (error) throw error
-    },
+    mutationFn: ({ expense, deleted }: { expense: Expense; deleted: boolean }) =>
+      api<void>(`/api/expenses/${expense.id}`, { method: 'PATCH', body: { deleted } }),
     onMutate: async ({ expense, deleted }) => {
       const key = keys.expenses(expense.day)
       await qc.cancelQueries({ queryKey: key })
@@ -91,7 +77,7 @@ interface LogInput {
  * duplicates (guardrail 19) and Undo works even before the server has answered.
  */
 export function useLogExpense() {
-  const db = useSupabase()
+  const api = useApi()
   const qc = useQueryClient()
   const toast = useToast()
   const { t } = useT()
@@ -99,18 +85,17 @@ export function useLogExpense() {
 
   const insert = useMutation({
     scope: EXPENSE_WRITES,
-    mutationFn: async (e: Expense) => {
-      const { error } = await db.from('expenses').insert({
+    // Idempotent on the server: a retry with the same id returns the saved row.
+    mutationFn: (e: Expense) => {
+      const body: CreateExpenseBody = {
         id: e.id,
-        client_id: e.client_id,
         category_id: e.category_id,
         amount: e.amount,
         note: e.note,
         day: e.day,
         spent_at: e.spent_at,
-      })
-      // 23505 = unique violation: an earlier attempt already saved this exact entry.
-      if (error && error.code !== '23505') throw error
+      }
+      return api<{ expense: Expense }>('/api/expenses', { method: 'POST', body })
     },
     onMutate: async (e: Expense) => {
       await qc.cancelQueries({ queryKey: keys.expenses(e.day) })

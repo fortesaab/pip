@@ -28,10 +28,15 @@ try {
     applied_at timestamptz not null default now()
   )`)
   const applied = new Map(
-    (await client.query('select name, checksum from schema_migrations')).rows.map((r) => [r.name, r.checksum]),
+    (await client.query('select name, checksum from schema_migrations')).rows.map((r) => [
+      r.name,
+      r.checksum,
+    ]),
   )
 
-  const files = readdirSync(dir).filter((f) => f.endsWith('.sql')).sort()
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith('.sql'))
+    .sort()
   let ran = 0
   for (const file of files) {
     const sql = readFileSync(join(dir, file), 'utf8')
@@ -46,7 +51,10 @@ try {
     await client.query('begin')
     try {
       await client.query(sql)
-      await client.query('insert into schema_migrations (name, checksum) values ($1, $2)', [file, checksum])
+      await client.query('insert into schema_migrations (name, checksum) values ($1, $2)', [
+        file,
+        checksum,
+      ])
       await client.query('commit')
       console.log('done')
       ran++

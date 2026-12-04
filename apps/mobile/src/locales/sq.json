@@ -67,5 +67,6 @@
   "today.timeline": "Shpenzimet e sotme",
   "today.empty": "Ende asgjë. Prek një pllakë kur shpenzon.",
   "today.streak": "{n} ditë rresht",
-  "today.levelA11y": "Niveli {level}, {title}, {xp} XP"
+  "today.levelA11y": "Niveli {level}, {title}, {xp} XP",
+  "common.errorHint": "Kontrollo internetin, ose që serveri i Pip-it është ndezur."
 }

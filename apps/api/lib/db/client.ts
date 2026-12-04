@@ -17,11 +17,17 @@ function db(): pg.Pool {
   return pool
 }
 
-export async function query<T extends pg.QueryResultRow>(text: string, params: unknown[] = []): Promise<T[]> {
+export async function query<T extends pg.QueryResultRow>(
+  text: string,
+  params: unknown[] = [],
+): Promise<T[]> {
   const { rows } = await db().query<T>(text, params)
   return rows
 }
 
-export async function maybeOne<T extends pg.QueryResultRow>(text: string, params: unknown[] = []): Promise<T | null> {
+export async function maybeOne<T extends pg.QueryResultRow>(
+  text: string,
+  params: unknown[] = [],
+): Promise<T | null> {
   return (await query<T>(text, params))[0] ?? null
 }

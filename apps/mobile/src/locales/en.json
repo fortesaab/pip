@@ -67,5 +67,6 @@
   "today.timeline": "Today's spending",
   "today.empty": "Nothing logged yet. Tap a tile when you spend.",
   "today.streak": "{n}-day streak",
-  "today.levelA11y": "Level {level}, {title}, {xp} XP"
+  "today.levelA11y": "Level {level}, {title}, {xp} XP",
+  "common.errorHint": "Check your connection, or that the Pip server is running."
 }
