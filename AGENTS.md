@@ -13,8 +13,8 @@ three AI cards that move you closer to your goal.
 | Mobile app  | `apps/mobile`     | Expo (React Native) · Expo Router · Reanimated · Gesture Handler · TanStack Query |
 | API         | `apps/api`        | Next.js (App Router, route handlers only) · hosted on Vercel                      |
 | Shared code | `packages/shared` | Types, XP constants, tip rules (`ruleCards`), money helpers                       |
-| Database    | `supabase/`       | Supabase Postgres + RLS · migrations and seed                                     |
-| Auth        | —                 | Clerk (Apple, Google, phone) as Supabase third-party auth                         |
+| Database    | `db/`             | Neon Postgres · SQL migrations (`npm run db:migrate`), reached only by `apps/api` |
+| Auth        | —                 | Clerk (Apple, Google, phone); the API verifies the session token                  |
 
 Monorepo with **npm workspaces** (`apps/*`, `packages/*`). Source material: `docs/source/pip-build-guide.pdf`
 (product & build guide v1.0) and the interactive prototype (source of truth for look and motion).
@@ -47,8 +47,9 @@ Applies to **every** task, before any code change, suggestion or implementation:
 ## ⚠️ Hard rules (non-negotiable)
 
 - ❌ No change without routing through `docs/INDEX.md` and reading the matched docs.
-- ❌ Never put a secret in the mobile app. Anything prefixed `EXPO_PUBLIC_` is public. The Supabase **service-role key**,
-  `CLERK_SECRET_KEY` and the AI key live **only** in `apps/api` (server) and Vercel.
+- ❌ Never put a secret in the mobile app. Anything prefixed `EXPO_PUBLIC_` is public. Database connection strings,
+  `CLERK_SECRET_KEY` and the AI key live **only** in `apps/api` (server) and Vercel. The app talks only to `apps/api`.
+- ❌ Every database query in `apps/api/lib/db` is scoped to the verified Clerk user id (docs/architecture/DATABASE.md).
 - ❌ XP, coins, streak and `goals.saved` are changed **only** by database triggers or the API — never by the app.
 - ❌ The AI never produces numbers. **Numbers come from code, words come from the AI.**
 - ❌ No new dependency when the platform/framework already does the job. Native packages in `apps/mobile` are installed

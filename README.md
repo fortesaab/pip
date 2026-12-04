@@ -7,13 +7,13 @@ evening that move you closer to your goal.
 
 ## Stack
 
-Expo (React Native) · Next.js API · Clerk · Supabase — npm workspaces monorepo.
+Expo (React Native) · Next.js API · Clerk · Neon Postgres — npm workspaces monorepo.
 
 ```
 apps/mobile      Expo app
 apps/api         Next.js route handlers (Vercel)
 packages/shared  Shared types and business rules
-supabase/        Migrations and seed
+db/              SQL migrations (npm run db:migrate)
 docs/            Knowledge base — start at docs/INDEX.md
 ```
 

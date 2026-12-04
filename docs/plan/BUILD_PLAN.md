@@ -17,12 +17,12 @@ API and AI; meet at the hooks.
 
 - [ ] Git repository + foundation files (AGENTS.md, docs/, configs) pushed to GitHub
 - [ ] Root `package.json` with npm workspaces
-- [ ] Accounts: Clerk, Supabase (EU region), Vercel
+- [ ] Accounts: Clerk, Neon (EU region), Vercel
 - [ ] `apps/mobile` created (Expo, TypeScript, Expo Router) and runs in Expo Go
 - [ ] `apps/api` created (Next.js App Router, TypeScript) and runs locally
 - [ ] `packages/shared` created and imported by both apps
 - [ ] Prettier, ESLint, TypeScript strict, Husky + commitlint + lint-staged
-- [ ] Supabase CLI linked; schema migration + seed applied; Clerk ↔ Supabase third-party auth connected
+- [ ] Neon project created; `npm run db:migrate` applied; API reads the profile with a Clerk token
 - [ ] Fonts, theme tokens, icons imported
 - **Done when:** a signed-in user sees an empty Today and their profile row exists with their Clerk id.
 

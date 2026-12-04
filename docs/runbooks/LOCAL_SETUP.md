@@ -20,7 +20,8 @@ keywords:
     LAN IP,
     accounts,
     clerk,
-    supabase,
+    neon,
+    db:migrate,
     vercel,
   ]
 ---
@@ -37,24 +38,22 @@ keywords:
 
 ## Accounts
 
-| Service                              | For                                  | When  |
-| ------------------------------------ | ------------------------------------ | ----- |
-| GitHub                               | Repository                           | Day 1 |
-| Clerk                                | Sign-in (Apple, Google, phone)       | Day 1 |
-| Supabase                             | Database (EU region, e.g. Frankfurt) | Day 1 |
-| Vercel                               | Host the API                         | Day 1 |
-| AI provider                          | Nightly cards                        | M2    |
-| Expo (EAS)                           | Builds                               | M3    |
-| Apple Developer, Google Play Console | Store release                        | M4    |
+| Service                              | For                                      | When  |
+| ------------------------------------ | ---------------------------------------- | ----- |
+| GitHub                               | Repository                               | Day 1 |
+| Clerk                                | Sign-in (Apple, Google, phone)           | Day 1 |
+| Neon                                 | Postgres database (EU region, Frankfurt) | Day 1 |
+| Vercel                               | Host the API                             | Day 1 |
+| AI provider                          | Nightly cards                            | M2    |
+| Expo (EAS)                           | Builds                                   | M3    |
+| Apple Developer, Google Play Console | Store release                            | M4    |
 
 ## Environment files
 
-`apps/mobile/.env` (public values only):
+`apps/mobile/.env` (public values only — anyone can read what's in the app):
 
 ```
 EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
-EXPO_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-EXPO_PUBLIC_SUPABASE_KEY=sb_publishable_...
 EXPO_PUBLIC_API_URL=http://<your-LAN-IP>:3000
 ```
 
@@ -63,13 +62,20 @@ EXPO_PUBLIC_API_URL=http://<your-LAN-IP>:3000
 ```
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
 CLERK_SECRET_KEY=sk_test_...
-SUPABASE_URL=https://xxxx.supabase.co
-SUPABASE_SERVICE_ROLE_KEY=...
+DATABASE_URL=postgresql://…-pooler…/neondb?sslmode=require
+DATABASE_URL_UNPOOLED=postgresql://…/neondb?sslmode=require
 ANTHROPIC_API_KEY=...
 AI_MODEL=...
 ```
 
-Copy from each app's `.env.example`. Find your LAN IP on Windows with `ipconfig` (IPv4 address).
+Copy from each app's `.env.example`. Find your LAN IP on Windows with `ipconfig` (IPv4 address), or read it from Expo's
+`Metro: exp://<ip>:8081` line.
+
+## Database
+
+```
+npm run db:migrate          # applies db/migrations/*.sql to the Neon database in apps/api/.env.local
+```
 
 ## Run
 

@@ -3,7 +3,7 @@ summary: "Defines Pip's system architecture: monorepo layout, which piece owns w
 type: rules
 scope: repo-wide
 has_rules: true
-read_when: "Creating or moving folders/files in apps/, packages/ or supabase/; deciding whether logic belongs in the Expo app, the Next.js API, a database trigger or packages/shared; adding a new endpoint, service or external integration; anything touching how the app talks to Supabase, Clerk or the API."
+read_when: "Creating or moving folders/files in apps/, packages/ or db/; deciding whether logic belongs in the Expo app, the Next.js API, a database trigger or packages/shared; adding a new endpoint, service or external integration; anything touching how the app talks to Clerk or the API, or how the API talks to the database."
 keywords:
   [
     architecture,
@@ -12,11 +12,11 @@ keywords:
     apps/mobile,
     apps/api,
     packages/shared,
-    supabase,
+    neon,
+    db,
     clerk,
     trust boundary,
     data flow,
-    service role,
   ]
 ---
 
@@ -24,26 +24,24 @@ keywords:
 
 ## Big picture
 
-The phone talks to **Supabase directly** for everyday data (protected by Row Level Security), and to a **small
-Next.js API** for anything that needs secrets or trusted logic: the AI and closing the day.
+The phone talks to **one place: our Next.js API**. Only the API holds secrets and talks to the database, so nothing
+in the app (which anyone can inspect) gives access to data.
 
 ```
-Expo app ──(Clerk session token)──▶ Supabase (Postgres + RLS + triggers)
-    │                                       ▲
-    └──(Bearer Clerk token)──▶ Next.js API ─┘ (service-role key, server only)
-                                   │
-                                   └──▶ AI model (only ever called from the API)
+Expo app ──(Clerk session token)──▶ Next.js API ──(DATABASE_URL)──▶ Neon Postgres (tables, triggers, functions)
+                                        │
+                                        └──▶ AI model (only ever called from the API)
 ```
 
 ## Who does what (binding)
 
-| Piece                | Owns                                                                                                                                                                                            | Must never                                                                         |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `apps/mobile` (Expo) | All UI and animation; reads/writes the user's own rows (expenses, user categories, goal contributions, goal edits); optimistic updates; offline queue; local notifications.                     | Hold a secret; write `xp`, `coins`, `streak`, `goals.saved`; call the AI directly. |
-| Clerk                | Sign-in, sessions, user ids (`user_…`). Its session token goes to Supabase and the API.                                                                                                         | —                                                                                  |
-| Supabase             | Data, RLS by `auth.jwt()->>'sub'`, triggers that award XP for logs and keep `goals.saved` in sync, category library seed.                                                                       | —                                                                                  |
-| `apps/api` (Next.js) | Verify Clerk token; compute facts; call AI; validate; write `daily_reviews`; close the day (streak, XP, coins, leftover contribution); onboarding; account deletion. Uses the service-role key. | Trust numbers sent by the client for rewards; expose the service-role key.         |
-| `packages/shared`    | Pure, platform-agnostic code used by both app and API: types, XP/level constants, `ruleCards()` and habit table, money/day helpers.                                                             | Import React, React Native, Next.js, or any SDK client. No side effects.           |
+| Piece                | Owns                                                                                                                                                        | Must never                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `apps/mobile` (Expo) | All UI and animation; calls the API through `useApi()`; optimistic updates; offline queue; local notifications.                                             | Hold a secret or a database URL; talk to the database or the AI directly; compute rewards.  |
+| Clerk                | Sign-in, sessions, user ids (`user_…`). The app sends its session token to the API.                                                                         | —                                                                                           |
+| `apps/api` (Next.js) | Verify the Clerk token; every data read/write through user-scoped queries in `lib/db`; compute facts; call AI; onboarding; close the day; account deletion. | Trust client-sent rewards or user ids; run a query on user data without the user id filter. |
+| Neon Postgres        | Data; triggers that award XP and keep `goals.saved` in sync; atomic functions `complete_onboarding()`, `close_day()`; category library.                     | Be reachable from anything but the API.                                                     |
+| `packages/shared`    | Pure, platform-agnostic code used by both app and API: types, request contracts (zod), XP/level constants, `ruleCards()`, money/day helpers.                | Import React, React Native, Next.js, `pg` or any SDK client. No side effects.               |
 
 ## Repository layout
 
@@ -61,7 +59,7 @@ pip/
 │  │  │  ├─ components/        # UI building blocks (WalletCard, Tile, SwipeRow, Toast, Sheet, SwipeDeck…)
 │  │  │  ├─ icons/             # 31 illustrated category SVGs
 │  │  │  ├─ hooks/             # data hooks (useProfile, useExpenses, useCategories, useGoal…)
-│  │  │  ├─ lib/               # env, theme, supabase (Clerk token), api (useApi), query (keys), i18n, haptics
+│  │  │  ├─ lib/               # env, theme, api (useApi), query (keys), i18n, haptics, day
 │  │  │  └─ locales/           # en.json, sq.json
 │  │  ├─ assets/               # app icon, splash, fonts
 │  │  └─ app.json              # Expo config (name, scheme, bundle ids, plugins)
@@ -75,9 +73,8 @@ pip/
 │     └─ proxy.ts              # clerkMiddleware() (middleware.ts on Next.js 15)
 ├─ packages/
 │  └─ shared/                  # @pip/shared — types, xp, rules, money
-├─ supabase/
-│  ├─ migrations/              # timestamped SQL migrations (schema lives here)
-│  └─ seed.sql                 # category library
+├─ db/
+│  └─ migrations/              # 0001_init_schema.sql, 0002_category_library.sql … (npm run db:migrate)
 └─ docs/                       # routable knowledge base (start at docs/INDEX.md)
 ```
 
@@ -94,7 +91,7 @@ Rules:
 
 ## Data flows
 
-**Log an expense:** tap tile → UI updates instantly (optimistic) → insert into `expenses` (RLS) → trigger +10 XP, +1 coin
+**Log an expense:** tap tile → UI updates instantly (optimistic) → `POST /api/expenses` (scoped to the user) → trigger +10 XP, +1 coin
 → app refetches profile.
 
 **Delete + Undo:** swipe → `deleted_at = now()` → trigger −10 XP → Undo: `deleted_at = null` → trigger +10 XP.

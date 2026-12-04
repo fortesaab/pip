@@ -28,29 +28,36 @@ keywords:
 # API contracts
 
 Base URL: `EXPO_PUBLIC_API_URL`. The app sends `Authorization: Bearer <Clerk session token>` (from `getToken()`).
-`proxy.ts` runs `clerkMiddleware()` for `/api/(.*)`; handlers call `requireUser()` and use the service-role Supabase
+`proxy.ts` runs `clerkMiddleware()` for `/api/(.*)`; handlers call `requireUser()` and call the user-scoped query functions in `lib/db`
 client from `lib/server.ts`.
 
 ## Endpoints
 
 | Endpoint                         | Request                                                                                                                               | Response                                                                                                                                    |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `POST /api/onboarding`           | `{ persona, daily_budget, budget_source, currency, language, timezone, goal: { label, icon, target }, categories: [{ id, amount }] }` | `{ ok: true, xp: 50, coins: 10 }` — idempotent: does nothing if already onboarded                                                           |
+| `GET /api/health`                | —                                                                                                                                     | `{ ok, service }` — public, no auth                                                                                                         |
+| `GET /api/me`                    | —                                                                                                                                     | `{ profile: Profile \| null }` — null before onboarding                                                                                     |
+| `GET /api/categories`            | —                                                                                                                                     | `{ categories: UserCategory[] }` — active tiles in order                                                                                    |
+| `GET /api/expenses?day=`         | —                                                                                                                                     | `{ expenses: Expense[] }` — non-deleted, newest first                                                                                       |
+| `POST /api/expenses`             | `CreateExpenseBody` `{ id, category_id, amount, note?, day, spent_at }` — `id` made on the phone                                      | `201 { expense }` — idempotent on `id`; `404` if the category isn't the user's                                                              |
+| `PATCH /api/expenses/:id`        | `{ deleted: boolean }`                                                                                                                | `204` — soft delete / undo; `404` if not the user's                                                                                         |
+| `POST /api/onboarding`           | `{ persona, daily_budget, budget_source, currency, language, timezone, goal: { label, icon, target }, categories: [{ id, amount }] }` | `{ ok: true, xp, coins }` — atomic; a second call returns `xp: 0`                                                                           |
 | `GET /api/review?day=YYYY-MM-DD` | —                                                                                                                                     | `{ day, source: "ai"\|"rules", closed, totals: { daily, spent, left }, cards: [{ id, slot, tag, icon, title, body, impact, amount? }] ×3 }` |
 | `POST /api/review/close`         | `{ day, decisions: [{ id, decision: "do"\|"skip" }] (max 3) }`                                                                        | `{ streak, xp, coins, moved, level }` · `409` if already closed                                                                             |
-| `DELETE /api/account`            | —                                                                                                                                     | `204` — deletes Clerk user and profile row (cascade)                                                                                        |
+| `DELETE /api/account`            | —                                                                                                                                     | `204` — deletes profile (cascade) and the Clerk user                                                                                        |
 
 ## Binding rules
 
-- **Every body and query is validated with zod**; shared request schemas live in `packages/shared/src/review.ts`
-  (`OnboardingBody`, `CloseBody`) so the app and the API use the same contract.
+- **Every body and query is validated with zod**; shared request schemas live in `packages/shared/src/review.ts` and
+  `contracts.ts` (`OnboardingBody`, `CloseBody`, `CreateExpenseBody`, `UpdateExpenseBody`) so the app and the API use the same contract.
 - Handlers are wrapped in `route()` from `apps/api/lib/http.ts`, which maps `HttpError`, `ZodError` and unknown errors
   to the error format below. `GET /api/health` is public (excluded from the Clerk proxy).
 - **Errors** are JSON `{ error: "<snake_case_code>" }` with: `401 unauthorized` · `404 not_found`/`no_review` ·
   `409 already_closed` · `422 invalid`/`bad_day` · `429 rate_limited` · `500 internal` (never leak stack traces).
 - **The server recomputes everything it rewards.** Never trust client-sent amounts, XP or streak values.
-- **Idempotency** (guardrail 19): onboarding is idempotent by `onboarded_at`; review is cached per `(user, day)`;
-  close must be safe against double submission — see `docs/status/OPEN_QUESTIONS.md` Q2.
+- **Idempotency** (guardrail 19): onboarding and close are single Postgres functions; review is cached per
+  `(user, day)`; expenses are idempotent on their phone-made id.
+- **The app has no other way to the data**: every read and write the app needs is an endpoint here.
 - **Rate limit** `GET /api/review`: 5 calls per user per day.
 - **Day format** `YYYY-MM-DD` validated by regex; it is the user's local day.
 - Response types shared with the app live in `packages/shared`.

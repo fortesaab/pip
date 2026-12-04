@@ -1,5 +1,5 @@
 ---
-summary: "Decision log for inconsistencies and risks found in the build guide (rules location, atomic day close, UTC day default, persona naming, XP caps, proxy.ts, rate limit, bundle id): what was decided and what is still open."
+summary: "Decision log for inconsistencies and risks found in the build guide (rules location, atomic day close, UTC day default, persona naming, XP caps, proxy.ts, rate limit, bundle id, Neon instead of Supabase): what was decided and what is still open."
 type: status
 scope: repo-wide
 has_rules: false
@@ -80,3 +80,11 @@ appears.
 
 `app.json` uses `com.fortesa.pip` for iOS and Android. It can't be changed after the first store release —
 **confirm before M4**.
+
+## Q11 · Database provider and access model — DECIDED: Neon, API-only access
+
+Supabase's free tier was not available. Moved to **Neon Postgres** with **only `apps/api` connecting to the
+database**; the app calls API endpoints for every read and write. Chosen over Neon's Data API (direct access from the
+app with RLS) because a missing or wrong policy there exposes data to anyone holding the endpoint URL, and because the
+app then ships no database credentials at all. Consequences: RLS removed; every query in `apps/api/lib/db` is scoped
+by user id; onboarding is a single `complete_onboarding()` function.

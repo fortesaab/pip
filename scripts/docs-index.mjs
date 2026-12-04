@@ -12,7 +12,7 @@ const DOCS = join(ROOT, 'docs')
 const INDEX = join(DOCS, 'INDEX.md')
 const REQUIRED = ['summary', 'type', 'scope', 'has_rules', 'read_when', 'keywords']
 const TYPES = ['rules', 'checklist', 'plan', 'reference', 'runbook', 'status']
-const SCOPE = /^(repo-wide|apps\/mobile|apps\/api|supabase|infra|packages\/[a-z0-9-]+)$/
+const SCOPE = /^(repo-wide|apps\/mobile|apps\/api|db|infra|packages\/[a-z0-9-]+)$/
 
 const walk = (dir) =>
   readdirSync(dir).flatMap((name) => {
@@ -96,7 +96,7 @@ ${other.map(row).join('\n')}
 - Every new documentation file must receive an INDEX.md row in the same change (run \`npm run docs:index\`).
 - The frontmatter is the source of truth if the index and a document disagree.
 - Changes to \`read_when\`, \`scope\`, \`type\` or \`has_rules\` must be reflected in the index (\`npm run docs:check\` fails otherwise).
-- Allowed scopes: \`repo-wide\`, \`apps/mobile\`, \`apps/api\`, \`supabase\`, \`infra\`, \`packages/<name>\`.
+- Allowed scopes: \`repo-wide\`, \`apps/mobile\`, \`apps/api\`, \`db\`, \`infra\`, \`packages/<name>\`.
 `
 
 if (errors.length) {

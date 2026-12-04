@@ -42,22 +42,22 @@ keywords:
 - [ ] Offline: airplane mode → log 3 → reconnect → no duplicates
 - [ ] AI timeout / bad JSON → rule cards appear
 - [ ] Reduce Motion → no loops; Dynamic Type 130%; VoiceOver/TalkBack labels
-- [ ] RLS: user B cannot read user A's rows
+- [ ] Isolation: user B cannot read or change user A's data through any API endpoint
 - [ ] Cold start < 2 s on mid-range Android
 - [ ] Delete account removes everything
 
 ## Legal and privacy (adapted for Pip)
 
-- [ ] **Privacy policy** (public URL): data collected (account info, expenses, notes), purpose, storage (Supabase EU), processors, retention, user rights
+- [ ] **Privacy policy** (public URL): data collected (account info, expenses, notes), purpose, storage (Neon EU), processors, retention, user rights
 - [ ] **Terms & conditions**, incl. "Guidance, not financial advice"
 - [ ] **GDPR applies** (EU users, EU region): lawful basis = contract performance for core features; consent for optional analytics
 - [ ] **Cookie/tracking consent**: only if analytics/marketing SDKs are added; no tracking before consent where required
 - [ ] **Marketing consent**: none in v1; opt-in only if added
 - [ ] **Data deletion**: in-app delete account (Apple requirement) + documented manual request path
 - [ ] **Data retention**: define (e.g. data kept until account deletion; `xp_events` and logs retention)
-- [ ] **Data processing agreements**: Clerk, Supabase, Vercel, AI provider, analytics — accept their DPAs
+- [ ] **Data processing agreements**: Clerk, Neon, Vercel, AI provider, analytics — accept their DPAs
 - [ ] **Third-party disclosure**: listed in privacy policy; AI provider receives only computed facts, no notes/names
-- [ ] **Data security**: RLS tested, keys only server-side, production keys rotated from dev
+- [ ] **Data security**: user scoping tested, keys only server-side, production keys rotated from dev
 - [ ] **Breach procedure**: who is notified, 72-hour GDPR notification path
 - [ ] **Intellectual property**: icons/illustrations ownership confirmed; app name/trademark check for "Pip"
 - [ ] **Open-source licences**: run a licence check on dependencies; include notices if required

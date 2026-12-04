@@ -1,6 +1,6 @@
 import type { LibraryItem } from './types'
 
-/** Mirror of supabase/migrations/*_category_library.sql — used for offline search and onboarding. */
+/** Mirror of db/migrations/0002_category_library.sql — used for offline search and onboarding. */
 export const CATEGORY_LIBRARY: readonly LibraryItem[] = [
   {
     id: 'lunch',

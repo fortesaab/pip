@@ -29,9 +29,6 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 
-# Supabase local
-supabase/.temp/
-supabase/.branches/
 
 # Logs and tooling
 npm-debug.log*
